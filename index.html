@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kolna — chat, call and ring your family or team</title>
+<meta name="description" content="Kolna is a chat, calling and live-location app for families and companies, with a strong ring that sounds even on silent.">
+<link rel="icon" href="logo.svg">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--o:#FF5A1F;--ot:#C2410C;--n:#14121F;--n2:#1E1B2E;--c:#FFF4EE;--m:#6B5F57}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--n);background:var(--c)}
+a{color:var(--ot)}a:hover{color:#9A3412}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{background:var(--n) url(doodle.svg);background-size:300px;color:#fff;position:relative}
+header::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,31,.92),rgba(20,18,31,.97))}
+header .wrap{position:relative;z-index:1}
+nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+.brand{display:flex;align-items:center;gap:12px;font:700 24px "Space Grotesk",sans-serif}
+nav a.cta{background:var(--o);color:var(--n);text-decoration:none;font-weight:600;padding:10px 18px;border-radius:22px}
+.hero{display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding:56px 0 88px}
+.hero>div{flex:1 1 420px}
+h1{font:700 clamp(40px,6vw,64px)/1.02 "Space Grotesk",sans-serif;letter-spacing:-2px;margin:0 0 18px}
+h1 em{font-style:normal;color:var(--o)}
+.ar{font-family:"IBM Plex Sans Arabic",sans-serif}
+.lead{font-size:19px;line-height:1.6;color:#D6D3E6;max-width:520px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;height:50px;padding:0 24px;border-radius:25px;font-weight:600;text-decoration:none}
+.btn.p{background:var(--o);color:var(--n)}.btn.g{border:1px solid #3A3550;color:#fff}
+.phone{width:300px;max-width:100%;margin:0 auto;border-radius:40px;background:#000;padding:12px;box-shadow:0 30px 80px rgba(255,90,31,.25)}
+.screen{border-radius:30px;background:var(--c) url(doodle.svg);background-size:220px;height:560px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:16px;overflow:hidden}
+.b{max-width:78%;padding:9px 13px;border-radius:18px;font-size:14px;line-height:1.45}
+.in{background:#fff;align-self:flex-start;border-bottom-left-radius:4px}.out{background:var(--n);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.ringcard{align-self:center;background:var(--o);color:var(--n);font-weight:700;border-radius:16px;padding:12px 16px;font-size:14px}
+section{padding:80px 0}
+h2{font:700 clamp(30px,4vw,42px)/1.1 "Space Grotesk",sans-serif;letter-spacing:-1px;margin:0 0 12px}
+.sub{color:var(--m);font-size:17px;max-width:640px;line-height:1.6;margin:0 0 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:#fff;border-radius:24px;padding:24px;border:1px solid #F3E6DE}
+.card h3{margin:14px 0 6px;font-size:18px}.card p{margin:0;color:var(--m);line-height:1.55;font-size:15px}
+.ic{width:44px;height:44px;border-radius:14px;background:#FFF0E8;display:flex;align-items:center;justify-content:center}
+.dark{background:var(--n);color:#fff}.dark .sub{color:#B8B5CC}
+.cmp{width:100%;border-collapse:collapse;font-size:15px}
+.cmp th,.cmp td{padding:14px;border-bottom:1px solid #2E2B42;text-align:left}.cmp th{color:#B8B5CC;font-weight:600}
+.cmp td:first-child{color:#fff}.yes{color:#FFB089;font-weight:700}
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.tier{background:#fff;border-radius:24px;padding:26px;border:1px solid #F3E6DE;display:flex;flex-direction:column;gap:8px}
+.tier.hot{border:2px solid var(--o)}
+.tier .amt{font:700 40px "Space Grotesk",sans-serif}.tier .amt small{font-size:15px;color:var(--m);font-weight:500}
+.tier ul{padding-left:18px;margin:6px 0 0;color:var(--m);line-height:1.8;font-size:14px}
+.langs{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.langs span{background:#fff;border:1px solid #F3E6DE;border-radius:20px;padding:8px 14px;font-weight:500}
+.offer{background:var(--n);color:#fff;border-radius:18px;padding:14px 18px;margin-bottom:28px;font-size:15px;line-height:1.6}.offer strong{color:var(--o)}
+footer{padding:40px 0;color:var(--m);font-size:14px;border-top:1px solid #F3E6DE}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav>
+      <div class="brand"><img src="logo.svg" width="40" height="40" alt="">Kolna <span class="ar" style="color:var(--o);font-size:20px">كلنا</span></div>
+      <a class="cta" href="#pricing">For companies</a>
+    </nav>
+    <div class="hero">
+      <div>
+        <h1>Chat. Call. <em>Ring</em> — even on silent.</h1>
+        <p class="lead">Kolna keeps families and teams together: messages, voice notes, files, HD calls, live location, and a strong ring that gets through when it really matters.</p>
+        <div class="btns"><a class="btn g" href="#features">See features</a></div>
+      </div>
+      <div>
+        <div class="phone"><div class="screen" dir="rtl">
+          <div class="b in ar">الغدا جاهز، تعالوا كلكم</div>
+          <div class="b out ar">جاي في الطريق، ١٠ دقايق</div>
+          <div class="b in">Report.pdf · 2 pages</div>
+          <div class="ringcard ar">🔔 ماما بترنّ عليك — الصوت شغّال حتى لو صامت</div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="features">
+  <div class="wrap">
+    <h2>Everything a family or team needs in one app</h2>
+    <p class="sub">Built for real life across the Gulf, Egypt and South-East Asia — Arabic first, and five more languages out of the box.</p>
+    <div class="grid">
+      <div class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="2" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div><h3>Strong ring</h3><p>One tap rings a phone loudly on the alarm channel — through silent and vibrate. Anyone can switch on Do Not Disturb.</p></div>
+      <div class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><h3>Live location, done right</h3><p>Families see each other. In companies only managers see staff, only in work hours — and employees never see each other.</p></div>
+      <div class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="2"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg></div><h3>Voice & video calls</h3><p>One-to-one and group calls, on Android and in the browser on any laptop.</p></div>
+      <div class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div><h3>Chat that respects people</h3><p>Reply, forward, copy, voice notes, photos, PDF and PowerPoint. Deleted messages vanish cleanly — and if an admin removes yours, only you are told.</p></div>
+      <div class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><h3>Private by design</h3><p>Row-level security on every table: people only ever receive data their role allows.</p></div>
+      <div class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>15-day free trial, no sign-up</h3><p>Open the app and start. Keep your chats later with Google or email — a phone number is optional.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap">
+    <h2>Why teams switch to Kolna</h2>
+    <p class="sub">General chat apps were not built for families who need to reach each other, or for managers who need structure without spying.</p>
+    <table class="cmp">
+      <tr><th>Feature</th><th>Kolna</th><th>Ordinary chat apps</th></tr>
+      <tr><td>Ring that sounds on silent</td><td class="yes">Yes</td><td>No</td></tr>
+      <tr><td>Family and company spaces with different privacy rules</td><td class="yes">Yes</td><td>No</td></tr>
+      <tr><td>Location visible to managers in work hours only</td><td class="yes">Yes</td><td>No</td></tr>
+      <tr><td>Join by invite code, no phone number needed</td><td class="yes">Yes</td><td>Rarely</td></tr>
+      <tr><td>Attendance within a radius you set (from 10 m), with selfie</td><td class="yes">Yes</td><td>No</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="offer"><strong>Launch offer · عرض الإطلاق</strong> — pay 8 months, get 12 on annual plans until 31 March 2027 (after that: pay 10, get 12). <span class="ar">ادفع ٨ شهور وخد سنة كاملة لحد ٣١ مارس ٢٠٢٧.</span></div>
+    <h2>Simple pricing, in riyals</h2>
+    <p class="sub">Families are always free. Companies pay one small monthly price per space, plus a little for each extra person. Prices exclude 15% VAT.</p>
+    <div class="price">
+      <div class="tier"><strong>Free</strong><div class="amt">0 <small>SAR</small></div><span>Families · teams up to 20</span><ul><li>Chat, voice notes, files</li><li>1:1 calls and strong ring</li><li>Org chart: who can contact whom</li></ul></div>
+      <div class="tier hot"><strong>Business · أعمال</strong><div class="amt">49 <small>SAR/mo</small></div><span>25 people included · +2 SAR per extra person</span><ul><li>Attendance within a radius you set (10, 50, 100 m or custom) + selfie</li><li>Monthly Excel of hours</li><li>Announcements with “read &amp; agree”</li><li>Urgent alerts that ring through silent</li></ul></div>
+      <div class="tier"><strong>Operations · تشغيل</strong><div class="amt">149 <small>SAR/mo</small></div><span>25 people included · +5 SAR per extra person</span><ul><li>Everything in Business</li><li>Unlimited work sites</li><li>Custom radius per site</li><li>Priority support</li></ul></div>
+      <div class="tier"><strong>Enterprise</strong><div class="amt">8 <small>SAR/person</small></div><span>300+ people · annual</span><ul><li>Everything in Operations</li><li>Invoice &amp; bank transfer</li><li>Setup &amp; training</li></ul></div>
+    </div>
+    <div class="langs"><span class="ar">العربية</span><span>English</span><span>हिन्दी</span><span class="ar">اردو</span><span>বাংলা</span><span>Filipino</span></div>
+  </div>
+</section>
+
+<section id="compare" class="dark">
+  <div class="wrap">
+    <h2>One app instead of three <span class="ar" style="color:var(--o)">· بدل ٣ تطبيقات</span></h2>
+    <p class="sub">Companies usually pay for a chat app, an attendance app and a push-to-talk or alerts app separately. Kolna puts the essentials in one plan, in your workers' languages.</p>
+    <table class="cmp">
+      <tr><th>For 100 workers, per month</th><th>About</th></tr>
+      <tr><td><b>Kolna Business</b> — chat, calls, strong ring, attendance within a radius you set (from 10 m) with selfie, Excel, acknowledged announcements</td><td class="yes">199 SAR <small>(133 SAR with the launch offer)</small></td></tr>
+      <tr><td>Typical attendance / time-tracking apps</td><td>≈ 840 – 1,680 SAR</td></tr>
+      <tr><td>Typical frontline communication apps</td><td>≈ 1,875 – 2,250 SAR</td></tr>
+      <tr><td>Typical push-to-talk &amp; alert apps</td><td>≈ 2,550 SAR</td></tr>
+    </table>
+    <p style="color:#9C97B5;font-size:13px;margin-top:14px">Approximate public list prices for annual billing in 2026, converted at 3.75 SAR per USD; real quotes vary.</p>
+  </div>
+</section>
+
+<footer><div class="wrap">© Kolna. Android app and web app. Built with Expo, React Native, Supabase and LiveKit.</div><p style="text-align:center"><a href="privacy.html">Privacy Policy · سياسة الخصوصية</a></p></footer>
+</body>
+</html>
