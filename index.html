@@ -51,6 +51,7 @@ h2{font:700 clamp(30px,4vw,42px)/1.1 "Space Grotesk",sans-serif;letter-spacing:-
 .langs{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.langs span{background:#fff;border:1px solid #F3E6DE;border-radius:20px;padding:8px 14px;font-weight:500}
 .offer{background:var(--n);color:#fff;border-radius:18px;padding:14px 18px;margin-bottom:28px;font-size:15px;line-height:1.6}.offer strong{color:var(--o)}
 footer{padding:40px 0;color:var(--m);font-size:14px;border-top:1px solid #F3E6DE}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}.vcard{background:#fff;border-radius:24px;padding:12px 12px 16px;border:1px solid #F3E6DE;display:flex;flex-direction:column;gap:4px;transition:transform .18s cubic-bezier(.2,.8,.3,1.4),box-shadow .18s}.vcard:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 14px 30px rgba(255,90,31,.25)}.vcard video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;background:#14121F;cursor:pointer}.vcard b{font-size:15px;margin-top:6px}.vcard span{color:var(--m);font-size:14px}
 </style>
 </head>
 <body>
@@ -93,6 +94,14 @@ footer{padding:40px 0;color:var(--m);font-size:14px;border-top:1px solid #F3E6DE
   </div>
 </section>
 
+<section id="demo">
+  <div class="wrap">
+    <h2>See Kolna in action <span class="ar" style="color:var(--o)">شاهد كلنا</span></h2>
+    <p class="sub">Move your mouse over a clip, or tap it on your phone.</p>
+    <div class="vgrid"><div class="vcard"><video src="promo/CHAT.mp4" muted loop playsinline preload="none" onmouseenter="this.play()" onmouseleave="this.pause()" onclick="this.paused?this.play():this.pause()"></video><b>Chat that feels instant</b><span class="ar">محادثات فورية</span></div><div class="vcard"><video src="promo/RING.mp4" muted loop playsinline preload="none" onmouseenter="this.play()" onmouseleave="this.pause()" onclick="this.paused?this.play():this.pause()"></video><b>A ring that works even on silent</b><span class="ar">رنّة تصل حتى والجوال صامت</span></div><div class="vcard"><video src="promo/ATT.mp4" muted loop playsinline preload="none" onmouseenter="this.play()" onmouseleave="this.pause()" onclick="this.paused?this.play():this.pause()"></video><b>Clock-in at the work site with a selfie</b><span class="ar">حضور بالموقع والصورة</span></div><div class="vcard"><video src="promo/ANN.mp4" muted loop playsinline preload="none" onmouseenter="this.play()" onmouseleave="this.pause()" onclick="this.paused?this.play():this.pause()"></video><b>Announcements people must confirm</b><span class="ar">إعلانات يؤكد الجميع قراءتها</span></div><div class="vcard"><video src="promo/ORG.mp4" muted loop playsinline preload="none" onmouseenter="this.play()" onmouseleave="this.pause()" onclick="this.paused?this.play():this.pause()"></video><b>Who can contact whom</b><span class="ar">من يتواصل مع من</span></div></div>
+  </div>
+</section>
+
 <section class="dark">
   <div class="wrap">
     <h2>Why teams switch to Kolna</h2>
@@ -112,10 +121,10 @@ footer{padding:40px 0;color:var(--m);font-size:14px;border-top:1px solid #F3E6DE
   <div class="wrap">
     <div class="offer"><strong>Launch offer · عرض الإطلاق</strong> — pay 8 months, get 12 on annual plans until 31 March 2027 (after that: pay 10, get 12). <span class="ar">ادفع ٨ أشهر واحصل على سنة كاملة حتى ٣١ مارس ٢٠٢٧.</span></div>
     <h2>Simple pricing, in riyals</h2>
-    <p class="sub">Families are always free. Companies pay one small monthly price per space, plus a little for each extra person (the bigger the plan, the cheaper it is). Prices exclude 15% VAT.</p>
+    <p class="sub">Families are always free. Companies pay one small monthly price per space, plus a little for each extra person (the bigger the plan, the cheaper it is). Prices are in Saudi riyals. Any tax that applies in your country is shown at checkout.</p>
     <div class="price">
       <div class="tier"><strong>Free</strong><div class="amt">0 <small>SAR</small></div><span>Up to 25 people · groups up to 30</span><ul><li>Chat, voice notes, files</li><li>1:1 calls and strong ring</li><li>Org chart: who can contact whom</li></ul><a class="btn g" style="display:flex;justify-content:center;margin-top:14px;color:inherit;border-color:currentColor" href="app/">Start free · ابدأ مجانًا</a></div>
-      <div class="tier hot"><strong>Business · أعمال</strong><div class="amt">79 <small>SAR/mo</small></div><span>50 people included · +3 SAR per extra person</span><ul><li>Attendance within a radius you set (10, 50, 100 m or custom) + selfie</li><li>Monthly Excel of hours</li><li>Announcements with “read &amp; agree”</li><li>Urgent alerts that ring through silent</li></ul><a class="btn p" style="display:flex;justify-content:center;margin-top:14px" href="app/plans">Subscribe · اشترك</a></div>
+      <div class="tier hot"><strong>Business · أعمال</strong><div class="amt">79 <small>SAR/mo</small></div><span>50 people included · +3 SAR per extra person</span><ul><li>Attendance within a radius you set (50 m, 100 m, 1 km or any size) + selfie</li><li>Monthly Excel of hours</li><li>Announcements with “read &amp; agree”</li><li>Urgent alerts that ring through silent</li></ul><a class="btn p" style="display:flex;justify-content:center;margin-top:14px" href="app/plans">Subscribe · اشترك</a></div>
       <div class="tier"><strong>Operations · تشغيل</strong><div class="amt">199 <small>SAR/mo</small></div><span>150 people included · +2 SAR per extra person</span><ul><li>Everything in Business</li><li>Unlimited work sites</li><li>Custom radius per site</li><li>Priority support</li></ul><a class="btn p" style="display:flex;justify-content:center;margin-top:14px" href="app/plans">Subscribe · اشترك</a></div>
       <div class="tier"><strong>Enterprise</strong><div class="amt">499 <small>SAR/mo</small></div><span>500 people included · +1 SAR per extra person</span><ul><li>Everything in Operations</li></ul><a class="btn p" style="display:flex;justify-content:center;margin-top:14px" href="app/plans">Subscribe · اشترك</a></div>
     </div>
