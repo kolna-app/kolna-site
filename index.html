@@ -35,6 +35,9 @@ h1 em{font-style:normal;color:var(--o)}
 .b{max-width:78%;padding:9px 13px;border-radius:18px;font-size:14px;line-height:1.45}
 .in{background:#fff;align-self:flex-start;border-bottom-left-radius:4px}.out{background:var(--n);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
 .ringcard{align-self:center;background:var(--o);color:var(--n);font-weight:700;border-radius:16px;padding:12px 16px;font-size:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.hero2{padding:24px 0 72px;text-align:center}.hero2 img{width:100%;max-width:1040px;border-radius:28px;box-shadow:0 30px 80px rgba(255,90,31,.25)}.hero2 .btns{margin-top:32px}
+.tier .btn{margin-top:auto!important}
 section{padding:80px 0}
 h2{font:700 clamp(30px,4vw,42px)/1.1 "Space Grotesk",sans-serif;letter-spacing:-1px;margin:0 0 12px}
 .sub{color:var(--m);font-size:17px;max-width:640px;line-height:1.6;margin:0 0 40px}
@@ -64,33 +67,17 @@ footer{padding:40px 0;color:var(--m);font-size:14px;border-top:1px solid #F3E6DE
       <div class="brand"><img src="logo.svg" width="40" height="40" alt="">Kolna <span class="ar" style="color:var(--o);font-size:20px">كلنا</span></div>
       <span><a class="cta" href="app/" style="margin-inline-end:8px">Open app</a><a class="cta" href="#pricing" style="background:transparent;color:#fff;border:1px solid #fff4">For companies</a></span>
     </nav>
-    <div class="hero">
-      <div>
-        <h1>Chat. Call. <em>Ring</em> — even on silent.</h1>
-        <p class="lead">Kolna keeps families and teams together: messages, voice notes, files, HD calls, live location, and a strong ring that gets through when it really matters.</p>
-        <div class="btns"><a class="btn p" href="app/">Open Kolna on the web · افتح كلنا</a><a class="btn g" href="#features">See features</a></div>
-      </div>
-      <div>
-        <div class="phone"><div class="screen" dir="rtl">
-          <div class="b in ar">الغداء جاهز، تعالوا جميعًا</div>
-          <div class="b out ar">في الطريق، ١٠ دقائق</div>
-          <div class="b in">Report.pdf · 2 pages</div>
-          <div class="ringcard ar">🔔 أمي ترنّ عليك · الصوت يعمل حتى في الوضع الصامت</div>
-        </div></div>
+    <div class="hero2">
+      <h1 class="sr">Kolna — Chat. Call. Ring, even on silent.</h1>
+      <img src="banner.png" alt="Kolna — Chat. Call. Ring, even on silent. Chat, calls, attendance and live location for families and companies.">
+      <div class="btns" style="justify-content:center">
+        <a class="btn p" href="https://github.com/mhelmy777/kolna/releases/download/latest/Kolna.apk">Download for Android · تحميل للأندرويد</a>
+        <a class="btn g" href="app/">Open on the web · افتح كلنا</a>
+        <a class="btn g" href="#features">See features</a>
       </div>
     </div>
   </div>
 </header>
-
-<section id="get" style="padding:48px 0 8px;text-align:center">
-  <div class="wrap">
-    <img src="banner.png" alt="Kolna — chat, calls, attendance and live location" style="width:100%;max-width:1000px;border-radius:24px;box-shadow:0 24px 60px rgba(20,18,31,.35)">
-    <p style="margin:28px 0 0;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-      <a class="btn p" href="https://github.com/mhelmy777/kolna/releases/download/latest/Kolna.apk">Download for Android · تحميل للأندرويد</a>
-      <a class="btn g" href="app/" style="color:var(--n);border-color:#14121F33">Open on the web</a>
-    </p>
-  </div>
-</section>
 
 <section id="features">
   <div class="wrap">
@@ -138,8 +125,8 @@ footer{padding:40px 0;color:var(--m);font-size:14px;border-top:1px solid #F3E6DE
     <div class="price">
       <div class="tier"><strong>Free</strong><div class="amt">0 <small>SAR</small></div><span>Up to 25 people · groups up to 30</span><ul><li>Chat, voice notes, files</li><li>1:1 calls and strong ring</li><li>Org chart: who can contact whom</li></ul><a class="btn g" style="display:flex;justify-content:center;margin-top:14px;color:inherit;border-color:currentColor" href="app/">Start free · ابدأ مجانًا</a></div>
       <div class="tier hot"><strong>Business · أعمال</strong><div class="amt">79 <small>SAR/mo</small></div><span>50 people included · +3 SAR per extra person</span><ul><li>Attendance within a radius you set (50 m, 100 m, 1 km or any size) + selfie</li><li>Monthly Excel of hours</li><li>Announcements with “read &amp; agree”</li><li>Urgent alerts that ring through silent</li></ul><a class="btn p" style="display:flex;justify-content:center;margin-top:14px" href="app/plans">Subscribe · اشترك</a></div>
-      <div class="tier"><strong>Operations · تشغيل</strong><div class="amt">199 <small>SAR/mo</small></div><span>150 people included · +2 SAR per extra person</span><ul><li>Everything in Business</li><li>Unlimited work sites</li><li>Custom radius per site</li><li>Priority support</li></ul><a class="btn p" style="display:flex;justify-content:center;margin-top:14px" href="app/plans">Subscribe · اشترك</a></div>
-      <div class="tier"><strong>Enterprise</strong><div class="amt">499 <small>SAR/mo</small></div><span>500 people included · +1 SAR per extra person</span><ul><li>Everything in Operations</li></ul><a class="btn p" style="display:flex;justify-content:center;margin-top:14px" href="app/plans">Subscribe · اشترك</a></div>
+      <div class="tier"><strong>Operations · تشغيل</strong><div class="amt">199 <small>SAR/mo</small></div><span>150 people included · +2 SAR per extra person</span><ul><li>Everything in Business</li><li>Unlimited work sites</li><li>Custom radius per site</li><li>Team leads see only their own team</li><li>Payment and salary requests with approval</li><li>Priority support</li></ul><a class="btn p" style="display:flex;justify-content:center;margin-top:14px" href="app/plans">Subscribe · اشترك</a></div>
+      <div class="tier"><strong>Enterprise</strong><div class="amt">499 <small>SAR/mo</small></div><span>500 people included · +1 SAR per extra person</span><ul><li>Everything in Operations</li><li>Per-person permissions (for example, who can post announcements)</li><li>Your company logo and brand colors</li><li>Room for large teams, up to 500 people</li></ul><a class="btn p" style="display:flex;justify-content:center;margin-top:14px" href="app/plans">Subscribe · اشترك</a></div>
     </div>
     <div class="langs"><span class="ar">العربية</span><span>English</span><span>हिन्दी</span><span class="ar">اردو</span><span>বাংলা</span><span>Filipino</span></div>
   </div>
@@ -157,6 +144,24 @@ footer{padding:40px 0;color:var(--m);font-size:14px;border-top:1px solid #F3E6DE
       <tr><td>Typical push-to-talk &amp; alert apps</td><td>≈ 2,550 SAR</td></tr>
     </table>
     <p style="color:#9C97B5;font-size:13px;margin-top:14px">Approximate public list prices for annual billing in 2026, converted at 3.75 SAR per USD; real quotes vary.</p>
+  </div>
+</section>
+
+<section id="see" class="dark">
+  <div class="wrap hero" style="padding:0">
+    <div>
+      <h2>Made for the people who matter</h2>
+      <p class="lead">Kolna keeps families and teams together: messages, voice notes, files, HD calls, live location, and a strong ring that gets through when it really matters.</p>
+      <div class="btns"><a class="btn p" href="app/">Open Kolna on the web · افتح كلنا</a></div>
+    </div>
+    <div>
+<div class="phone"><div class="screen" dir="rtl">
+          <div class="b in ar">الغداء جاهز، تعالوا جميعًا</div>
+          <div class="b out ar">في الطريق، ١٠ دقائق</div>
+          <div class="b in">Report.pdf · 2 pages</div>
+          <div class="ringcard ar">🔔 أمي ترنّ عليك · الصوت يعمل حتى في الوضع الصامت</div>
+        </div></div>
+    </div>
   </div>
 </section>
 
