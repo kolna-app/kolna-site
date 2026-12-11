@@ -49,7 +49,7 @@ h2{font:700 clamp(30px,4vw,42px)/1.1 "Space Grotesk",sans-serif;letter-spacing:-
 .cmp{width:100%;border-collapse:collapse;font-size:15px}
 .cmp th,.cmp td{padding:14px;border-bottom:1px solid #2E2B42;text-align:left}.cmp th{color:#B8B5CC;font-weight:600}
 .cmp td:first-child{color:#fff}.yes{color:#FFB089;font-weight:700}
-.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.tier .pop{display:inline-block;background:var(--o);color:#fff;border-radius:10px;padding:2px 10px;font-size:12px;font-weight:700;margin-bottom:6px}.tier details{margin-top:8px;font-size:14px}.tier summary{cursor:pointer;font-weight:700;color:var(--o)}.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
 .tier{background:#fff;border-radius:24px;padding:26px;border:1px solid #F3E6DE;display:flex;flex-direction:column;gap:8px}
 .tier.hot{border:2px solid var(--o)}
 .tier .amt{font:700 40px "Space Grotesk",sans-serif}.tier .amt small{font-size:15px;color:var(--m);font-weight:500}
@@ -71,8 +71,7 @@ footer{padding:40px 0;color:var(--m);font-size:14px;border-top:1px solid #F3E6DE
       <h1 class="sr">Kolna — Chat. Ring, even on silent.</h1>
       <img src="banner.png" alt="Kolna — Chat. Ring, even on silent. Chat, attendance and live location for families and companies.">
       <div class="btns" style="justify-content:center">
-        <a class="btn p" href="https://github.com/mhelmy777/kolna/releases/download/latest/Kolna.apk">Download for Android · تحميل للأندرويد</a>
-        <a class="btn g" href="app/">Open on the web · افتح كلنا</a>
+        <a class="btn p" href="app/">Open on the web · افتح كلنا</a>
         <a class="btn g" href="#features">See features</a>
       </div>
     </div>
@@ -118,14 +117,14 @@ footer{padding:40px 0;color:var(--m);font-size:14px;border-top:1px solid #F3E6DE
 
 <section id="pricing">
   <div class="wrap">
-    <div class="offer"><strong>Launch offer · عرض الإطلاق</strong> — pay 8 months, get 12 on annual plans until 15 January 2027 (after that: pay 10, get 12). <span class="ar">ادفع ٨ أشهر واحصل على سنة كاملة حتى ١٥ يناير ٢٠٢٧.</span></div>
+    <div class="offer"><strong>Free trial · تجربة مجانية</strong> — try Kolna free for 14 days with every Advanced feature. A real account is needed (Google or your email). <span class="ar">جرّب كلنا مجانًا ١٤ يومًا بكل مميزات Advanced، بحساب حقيقي.</span></div>
     <h2>Simple pricing, in riyals</h2>
-    <p class="sub">Families are always free. Companies pay one small monthly price per space, plus a little for each extra person (the bigger the plan, the cheaper it is). Prices are in Saudi riyals. Any tax that applies in your country is shown at checkout.</p>
+    <p class="sub">One flat price per employee, billed yearly. Families and small chat groups stay free. Prices are in Saudi riyals. Any tax that applies is shown at checkout.</p>
     <div class="price">
-      <div class="tier"><strong>Free</strong><div class="amt">0 <small>SAR</small></div><span>Up to 25 people · groups up to 30</span><ul><li>Chat, voice notes, files</li><li>Strong ring</li><li>Org chart: who can contact whom</li></ul><a class="btn g" style="display:flex;justify-content:center;margin-top:14px;color:inherit;border-color:currentColor" href="app/">Start free · ابدأ مجانًا</a></div>
-      <div class="tier hot"><strong>Business · أعمال</strong><div class="amt">79 <small>SAR/mo</small></div><span>50 people included · +3 SAR per extra person</span><ul><li>Attendance within a radius you set (50 m, 100 m, 1 km or any size) + selfie</li><li>Monthly Excel of hours</li><li>Announcements with “read &amp; agree”</li><li>Urgent alerts that ring through silent</li></ul><a class="btn p" style="display:flex;justify-content:center;margin-top:14px" href="app/plans">Subscribe · اشترك</a></div>
-      <div class="tier"><strong>Operations · تشغيل</strong><div class="amt">199 <small>SAR/mo</small></div><span>150 people included · +2 SAR per extra person</span><ul><li>Everything in Business</li><li>Unlimited work sites</li><li>Custom radius per site</li><li>Team leads see only their own team</li><li>Payment and salary requests with approval</li><li>Priority support</li></ul><a class="btn p" style="display:flex;justify-content:center;margin-top:14px" href="app/plans">Subscribe · اشترك</a></div>
-      <div class="tier"><strong>Enterprise</strong><div class="amt">499 <small>SAR/mo</small></div><span>500 people included · +1 SAR per extra person</span><ul><li>Everything in Operations</li><li>Per-person permissions (for example, who can post announcements)</li><li>Your company logo and brand colors</li><li>Room for large teams, up to 500 people</li></ul><a class="btn p" style="display:flex;justify-content:center;margin-top:14px" href="app/plans">Subscribe · اشترك</a></div>
+      <div class="tier"><strong>Business</strong><div class="amt">12 <small>SAR / employee / month</small></div><span>Small teams · billed yearly</span><ul><li>Clock in/out inside a radius you set, with a selfie (one work site)</li><li>Announcements with “read &amp; agree”</li><li>Monthly Excel of attendance and hours</li><li>Workers create their own groups</li></ul><details><summary>See more (3)</summary><ul><li>Chat, voice notes, photos and files</li><li>Groups up to 30 people, with location sharing</li><li>Personal strong ring that works even on silent</li></ul></details><a class="btn g" style="display:flex;justify-content:center;margin-top:14px;color:inherit;border-color:currentColor" href="app/plans">Choose Business</a></div>
+      <div class="tier"><strong>Operation</strong><div class="amt">17 <small>SAR / employee / month</small></div><span>Field teams · billed yearly</span><ul><li>Everything in Business</li><li>Unlimited work sites, a different radius for each</li><li>Fake-GPS detection</li><li>Urgent alert that rings everyone, even on silent</li></ul><details><summary>See more (2)</summary><ul><li>Live team map during the shift</li><li>Advanced contact rules and exceptions</li></ul></details><a class="btn g" style="display:flex;justify-content:center;margin-top:14px;color:inherit;border-color:currentColor" href="app/plans">Choose Operation</a></div>
+      <div class="tier hot"><div class="pop">★ Popular</div><strong>Advanced</strong><div class="amt">20 <small>SAR / employee / month</small></div><span>Multi-level companies · billed yearly</span><ul><li>Everything in Operation</li><li>Multi-level team structure (managers over managers)</li><li>Each manager sees the attendance and live map of his own team only</li></ul><a class="btn p" style="display:flex;justify-content:center;margin-top:14px;" href="app/plans">Choose Advanced</a></div>
+      <div class="tier"><strong>Enterprise</strong><div class="amt">26 <small>SAR / employee / month</small></div><span>300+ employees · billed yearly</span><ul><li>Everything in Advanced</li><li>Built for companies of 300 employees and more</li><li>Direct support from the Kolna team</li></ul><a class="btn g" style="display:flex;justify-content:center;margin-top:14px;color:inherit;border-color:currentColor" href="app/plans">Choose Enterprise</a></div>
     </div>
     <div class="langs"><span class="ar">العربية</span><span>English</span><span>हिन्दी</span><span class="ar">اردو</span><span>বাংলা</span><span>Filipino</span></div>
   </div>
@@ -136,8 +135,8 @@ footer{padding:40px 0;color:var(--m);font-size:14px;border-top:1px solid #F3E6DE
     <h2>One app instead of three <span class="ar" style="color:var(--o)">· بدلًا من ٣ تطبيقات</span></h2>
     <p class="sub">Companies usually pay for a chat app, an attendance app and a push-to-talk or alerts app separately. Kolna puts the essentials in one plan, in your workers' languages.</p>
     <table class="cmp">
-      <tr><th>For 100 workers, per month</th><th>About</th></tr>
-      <tr><td><b>Kolna Business</b> — chat, strong ring, attendance within a radius you set (from 10 m) with selfie, Excel, acknowledged announcements</td><td class="yes">229 SAR <small>(153 SAR with the launch offer)</small></td></tr>
+      <tr><th>For 100 employees, per month</th><th>About</th></tr>
+      <tr><td><b>Kolna Business</b> — chat, strong ring, attendance within a radius you set (from 10 m) with selfie, Excel, acknowledged announcements</td><td class="yes">1,200 SAR <small>(12 SAR per employee, billed yearly)</small></td></tr>
       <tr><td>Typical attendance / time-tracking apps</td><td>≈ 840 – 1,680 SAR</td></tr>
       <tr><td>Typical frontline communication apps</td><td>≈ 1,875 – 2,250 SAR</td></tr>
       <tr><td>Typical push-to-talk &amp; alert apps</td><td>≈ 2,550 SAR</td></tr>
