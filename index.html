@@ -1,168 +1,130 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kolna — chat and ring your family or team</title>
-<meta name="description" content="Kolna is a chat and live-location app for families and companies, with a strong ring that sounds even on silent.">
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كلنا — أدِر شركتك من تطبيق واحد</title>
+<meta name="description" content="حضور وانصراف بالموقع، طلبات وموافقات، رواتب، مهام، عملاء، فواتير، مخزون، ومساعد ذكي. جرّب مجانًا.">
 <link rel="icon" href="logo.svg">
-<meta property="og:image" content="https://kolna-app.github.io/kolna-site/banner.png">
-<meta property="og:title" content="Kolna · كلنا — Chat. Ring, even on silent.">
-<meta name="twitter:card" content="summary_large_image">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--o:#FF5A1F;--ot:#C2410C;--n:#14121F;--n2:#1E1B2E;--c:#FFF4EE;--m:#6B5F57}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--n);background:var(--c)}
-a{color:var(--ot)}a:hover{color:#9A3412}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-header{background:var(--n) url(doodle.svg);background-size:300px;color:#fff;position:relative}
-header::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,31,.92),rgba(20,18,31,.97))}
+:root{--o:#FF5A1F;--ot:#C2410C;--n:#14121F;--c:#FFF4EE;--m:#6B5F57;--ln:#F3E6DE}
+*{box-sizing:border-box}body{margin:0;font-family:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:var(--n);background:var(--c);line-height:1.7}
+a{color:var(--ot)}.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+header{background:var(--n);color:#fff;position:relative;overflow:hidden}
+header::before{content:"";position:absolute;inset:0;background:url(doodle.svg);background-size:300px;opacity:.12}
 header .wrap{position:relative;z-index:1}
-nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
-.brand{display:flex;align-items:center;gap:12px;font:700 24px "Space Grotesk",sans-serif}
-nav a.cta{background:var(--o);color:var(--n);text-decoration:none;font-weight:600;padding:10px 18px;border-radius:22px}
-.hero{display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding:56px 0 88px}
-.hero>div{flex:1 1 420px}
-h1{font:700 clamp(40px,6vw,64px)/1.02 "Space Grotesk",sans-serif;letter-spacing:-2px;margin:0 0 18px}
-h1 em{font-style:normal;color:var(--o)}
-.ar{font-family:"IBM Plex Sans Arabic",sans-serif}
-.lead{font-size:19px;line-height:1.6;color:#D6D3E6;max-width:520px}
-.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.btn{display:inline-flex;align-items:center;height:50px;padding:0 24px;border-radius:25px;font-weight:600;text-decoration:none}
+nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:24px}.brand img{width:40px;height:40px}
+nav a.cta{background:var(--o);color:var(--n);text-decoration:none;font-weight:700;padding:10px 20px;border-radius:22px}
+.hero{display:flex;flex-wrap:wrap;gap:44px;align-items:center;padding:46px 0 84px}.hero>div{flex:1 1 420px}
+h1{font-size:clamp(34px,5.4vw,56px);line-height:1.15;margin:0 0 16px;font-weight:800}h1 em{font-style:normal;color:var(--o)}
+.lead{font-size:19px;color:#D6D3E6;max-width:540px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;height:50px;padding:0 26px;border-radius:25px;font-weight:700;text-decoration:none}
 .btn.p{background:var(--o);color:var(--n)}.btn.g{border:1px solid #3A3550;color:#fff}
-.phone{width:300px;max-width:100%;margin:0 auto;border-radius:40px;background:#000;padding:12px;box-shadow:0 30px 80px rgba(255,90,31,.25)}
-.screen{border-radius:30px;background:var(--c) url(doodle.svg);background-size:220px;height:560px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:16px;overflow:hidden}
-.b{max-width:78%;padding:9px 13px;border-radius:18px;font-size:14px;line-height:1.45}
-.in{background:#fff;align-self:flex-start;border-bottom-left-radius:4px}.out{background:var(--n);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
-.ringcard{align-self:center;background:var(--o);color:var(--n);font-weight:700;border-radius:16px;padding:12px 16px;font-size:14px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.hero2{padding:24px 0 72px;text-align:center}.hero2 img{width:100%;max-width:1040px;border-radius:28px;box-shadow:0 30px 80px rgba(255,90,31,.25)}.hero2 .btns{margin-top:32px}
-.tier .btn{margin-top:auto!important}
-section{padding:80px 0}
-h2{font:700 clamp(30px,4vw,42px)/1.1 "Space Grotesk",sans-serif;letter-spacing:-1px;margin:0 0 12px}
-.sub{color:var(--m);font-size:17px;max-width:640px;line-height:1.6;margin:0 0 40px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-.card{background:#fff;border-radius:24px;padding:24px;border:1px solid #F3E6DE}
-.card h3{margin:14px 0 6px;font-size:18px}.card p{margin:0;color:var(--m);line-height:1.55;font-size:15px}
-.ic{width:44px;height:44px;border-radius:14px;background:#FFF0E8;display:flex;align-items:center;justify-content:center}
-.dark{background:var(--n);color:#fff}.dark .sub{color:#B8B5CC}
-.cmp{width:100%;border-collapse:collapse;font-size:15px}
-.cmp th,.cmp td{padding:14px;border-bottom:1px solid #2E2B42;text-align:left}.cmp th{color:#B8B5CC;font-weight:600}
-.cmp td:first-child{color:#fff}.yes{color:#FFB089;font-weight:700}
-.tier .pop{display:inline-block;background:var(--o);color:#fff;border-radius:10px;padding:2px 10px;font-size:12px;font-weight:700;margin-bottom:6px}.tier details{margin-top:8px;font-size:14px}.tier summary{cursor:pointer;font-weight:700;color:var(--o)}.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.tier{background:#fff;border-radius:24px;padding:26px;border:1px solid #F3E6DE;display:flex;flex-direction:column;gap:8px}
-.tier.hot{border:2px solid var(--o)}
-.tier .amt{font:700 40px "Space Grotesk",sans-serif}.tier .amt small{font-size:15px;color:var(--m);font-weight:500}
-.tier ul{padding-left:18px;margin:6px 0 0;color:var(--m);line-height:1.8;font-size:14px}
-.langs{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.langs span{background:#fff;border:1px solid #F3E6DE;border-radius:20px;padding:8px 14px;font-weight:500}
-.offer{background:var(--n);color:#fff;border-radius:18px;padding:14px 18px;margin-bottom:28px;font-size:15px;line-height:1.6}.offer strong{color:var(--o)}
-footer{padding:40px 0;color:var(--m);font-size:14px;border-top:1px solid #F3E6DE}
-.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}.vcard{background:#fff;border-radius:24px;padding:12px 12px 16px;border:1px solid #F3E6DE;display:flex;flex-direction:column;gap:4px;transition:transform .18s cubic-bezier(.2,.8,.3,1.4),box-shadow .18s}.vcard:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 14px 30px rgba(255,90,31,.25)}.vcard video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;background:#14121F;cursor:pointer}.vcard b{font-size:15px;margin-top:6px}.vcard span{color:var(--m);font-size:14px}
-</style>
-</head>
-<body>
-<header>
-  <div class="wrap">
-    <nav>
-      <div class="brand"><img src="logo.svg" width="40" height="40" alt="">Kolna <span class="ar" style="color:var(--o);font-size:20px">كلنا</span></div>
-      <span><a class="cta" href="app/" style="margin-inline-end:8px">Open app</a><a class="cta" href="#pricing" style="background:transparent;color:#fff;border:1px solid #fff4">For companies</a></span>
-    </nav>
-    <div class="hero2">
-      <h1 class="sr">Kolna — Chat. Ring, even on silent.</h1>
-      <img src="banner.png" alt="Kolna — Chat. Ring, even on silent. Chat, attendance and live location for families and companies.">
-      <div class="btns" style="justify-content:center">
-        <a class="btn p" href="app/">Open on the web · افتح كلنا</a>
-        <a class="btn g" href="#features">See features</a>
-      </div>
-    </div>
+.note{color:#B8B5CC;font-size:14px;margin-top:14px}
+.phone{width:300px;max-width:100%;margin:0 auto;border-radius:40px;background:#000;padding:12px;box-shadow:0 30px 80px rgba(255,90,31,.28)}
+.screen{border-radius:30px;background:var(--c);height:540px;padding:18px;display:flex;flex-direction:column;gap:10px;color:var(--n);overflow:hidden}
+.screen h4{margin:0;font-size:15px}.s-card{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:12px 14px;font-size:14px}
+.s-card b{display:block;font-size:22px}.s-row{display:flex;gap:10px}.s-row>div{flex:1}
+.s-btn{background:var(--o);color:var(--n);text-align:center;font-weight:800;border-radius:22px;padding:13px;margin-top:auto}
+.ok{color:#16A34A;font-weight:700}
+section{padding:76px 0}h2{font-size:clamp(28px,4vw,40px);line-height:1.2;margin:0 0 10px;font-weight:800}
+.sub{color:var(--m);font-size:17px;max-width:660px;margin:0 0 36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:#fff;border-radius:22px;padding:22px;border:1px solid var(--ln)}.card h3{margin:0 0 6px;font-size:18px}.card p{margin:0;color:var(--m);font-size:15px}
+.ico{width:42px;height:42px;border-radius:13px;background:#FFF0E8;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:10px}
+.dark{background:var(--n);color:#fff}.dark .sub{color:#B8B5CC}.dark .card{background:#1E1B2E;border-color:#2E2B42}.dark .card p{color:#B8B5CC}
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.tier{background:#fff;border-radius:24px;padding:24px;border:1px solid var(--ln);display:flex;flex-direction:column;gap:6px}.tier.hot{border:2px solid var(--o)}
+.tier .pop{align-self:flex-start;background:var(--o);color:#fff;border-radius:10px;padding:1px 10px;font-size:12px;font-weight:700}
+.amt{font-size:40px;font-weight:800}.amt small{font-size:15px;color:var(--m);font-weight:500}
+.tier ul{padding-inline-start:18px;margin:6px 0 0;color:var(--m);font-size:14.5px;line-height:1.9}
+.trial{margin-top:auto;padding-top:10px;color:var(--ot);font-weight:700;font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;counter-reset:s}
+.steps .card{counter-increment:s}.steps .card::before{content:counter(s);display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--o);color:var(--n);font-weight:800;align-items:center;justify-content:center;margin-bottom:10px}
+footer{padding:36px 0;color:var(--m);font-size:14px;border-top:1px solid var(--ln)}footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+.en{direction:ltr;text-align:left;color:var(--m);font-size:15px;margin-top:30px;padding-top:18px;border-top:1px solid var(--ln)}
+</style></head><body>
+<header><div class="wrap">
+ <nav><div class="brand"><img src="logo.svg" alt="">كلنا</div><a class="cta" href="app/">افتح التطبيق</a></nav>
+ <div class="hero">
+  <div>
+   <h1>أدِر شركتك من <em>تطبيق واحد</em></h1>
+   <p class="lead">حضور وانصراف بالموقع، طلبات وموافقات، رواتب وتقارير، مهام وعملاء وفواتير ومخزون، ومساعد ذكي يرتّب يومك. وكل ذلك بالعربية.</p>
+   <div class="btns"><a class="btn p" href="app/">ابدأ مجانًا على الويب</a><a class="btn g" href="#plans">الباقات والأسعار</a></div>
+   <p class="note">التجربة المجانية لكل باقة، بدون بطاقة دفع.</p>
   </div>
-</header>
+  <div><div class="phone"><div class="screen">
+   <h4>الرئيسية · شركة النور</h4>
+   <div class="s-row"><div class="s-card">حاضرون اليوم<b>18 / 22</b></div><div class="s-card">طلبات معلّقة<b>4</b></div></div>
+   <div class="s-card">متأخرون اليوم: 2 · انصراف مبكر: 1</div>
+   <div class="s-card">مهمة اليوم: مراجعة عرض السعر<br><span class="ok">✓ تم اعتماد إجازة أحمد</span></div>
+   <div class="s-card">المخزون: صنف واحد قارب على النفاد</div>
+   <div class="s-btn">تسجيل الحضور</div>
+  </div></div></div>
+ </div>
+</div></header>
 
-<section id="features">
-  <div class="wrap">
-    <h2>Everything a family or team needs in one app</h2>
-    <p class="sub">Built for real life across the Gulf, Egypt and South-East Asia — Arabic first, and five more languages out of the box.</p>
-    <div class="grid">
-      <div class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="2" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div><h3>Strong ring</h3><p>One tap rings a phone loudly on the alarm channel — through silent and vibrate. Anyone can switch on Do Not Disturb.</p></div>
-      <div class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><h3>Live location, done right</h3><p>Families see each other. In companies only managers see staff, only in work hours — and employees never see each other.</p></div>
-      <div class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div><h3>Chat that respects people</h3><p>Reply, forward, copy, voice notes, photos, PDF and PowerPoint. Deleted messages vanish cleanly — and if an admin removes yours, only you are told.</p></div>
-      <div class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><h3>Private by design</h3><p>Row-level security on every table: people only ever receive data their role allows.</p></div>
-      <div class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>15-day free trial, no sign-up</h3><p>Open the app and start. Keep your chats later with Google or email — a phone number is optional.</p></div>
-    </div>
-  </div>
-</section>
+<section><div class="wrap">
+ <h2>كل ما تحتاجه شركتك في مكان واحد</h2>
+ <p class="sub">بدل جداول متفرقة وتطبيقات كثيرة، فريقك كله يعمل من تطبيق واحد على الجوال أو الويب.</p>
+ <div class="grid">
+  <div class="card"><div class="ico">📍</div><h3>الحضور والانصراف</h3><p>بالموقع الجغرافي وسيلفي، ويعمل بدون إنترنت ويُزامن لاحقًا. رصد التأخير والانصراف المبكر وأوقات الصلاة.</p></div>
+  <div class="card"><div class="ico">✅</div><h3>الطلبات والموافقات</h3><p>إجازات وسلف ومشتريات وسفر وتجديد إقامة، وكل طلب يمر بموافقة الإدارة ويظهر وضعه.</p></div>
+  <div class="card"><div class="ico">💰</div><h3>الرواتب والحسابات</h3><p>كشف رواتب شهري بملف PDF، وخصومات تحددها الإدارة بحد لا يتجاوز النصف، وإيرادات ومصروفات وقفل للشهر المالي.</p></div>
+  <div class="card"><div class="ico">📋</div><h3>المهام والمشاريع</h3><p>مهام بأولوية وموعد، ومشاريع بتقدم وميزانية وخطة أصلية تقارن بها التأخير.</p></div>
+  <div class="card"><div class="ico">🤝</div><h3>العملاء والمبيعات</h3><p>مراحل البيع ومتابعات وملاحظات، وعروض أسعار تتحول لفاتورة بضغطة، ودمج العملاء المكررين.</p></div>
+  <div class="card"><div class="ico">📦</div><h3>المخزون والمشتريات</h3><p>كميات وتنبيه قبل النفاد، دفعات بتواريخ صلاحية وصرف بالأقدم، وحجز مؤقت، وطلبات شراء من المورد للاستلام.</p></div>
+  <div class="card"><div class="ico">👥</div><h3>الموارد البشرية</h3><p>ملف الموظف، رصيد الإجازات، العقود والإقامات بتنبيه قبل الانتهاء، التوظيف، التدريب، وتسليم مهام المغادر.</p></div>
+  <div class="card"><div class="ico">🦺</div><h3>السلامة المهنية</h3><p>بلاغ حادث أو كاد يحدث أو خطر، مع إجراء تصحيحي وموعد وإغلاق موثّق.</p></div>
+  <div class="card"><div class="ico">✨</div><h3>مساعد ذكي للعمل</h3><p>يرتّب يومك من مهامك وطلباتك، ويصيغ رسائلك، ويقترح مهامًا تؤكدها أنت بزر.</p></div>
+  <div class="card"><div class="ico">💬</div><h3>محادثات الفريق</h3><p>مجموعات ومحادثات فردية، ورسائل مجدولة، وتحويل أي رسالة إلى مهمة. ميزة ضمن التطبيق وليست كل التطبيق.</p></div>
+  <div class="card"><div class="ico">📊</div><h3>لوحة القيادة والتقارير</h3><p>الحضور والطلبات والمهام والمال والمخزون في شاشة واحدة، وتقرير شهري بالساعات.</p></div>
+  <div class="card"><div class="ico">🗂️</div><h3>1790 بندًا في 34 وحدة</h3><p>موسوعة عمل منظمة تحتفظ فيها بسجلات كل قسم بالحالة والتاريخ والمبلغ.</p></div>
+ </div>
+</div></section>
 
-<section id="demo">
-  <div class="wrap">
-    <h2>See Kolna in action <span class="ar" style="color:var(--o)">شاهد كلنا</span></h2>
-    <p class="sub">Move your mouse over a clip, or tap it on your phone.</p>
-    <div class="vgrid"><div class="vcard"><video src="promo/CHAT.mp4" muted loop playsinline preload="none" onmouseenter="this.play()" onmouseleave="this.pause()" onclick="this.paused?this.play():this.pause()"></video><b>Chat that feels instant</b><span class="ar">محادثات فورية</span></div><div class="vcard"><video src="promo/RING.mp4" muted loop playsinline preload="none" onmouseenter="this.play()" onmouseleave="this.pause()" onclick="this.paused?this.play():this.pause()"></video><b>A ring that works even on silent</b><span class="ar">رنّة تصل حتى والجوال صامت</span></div><div class="vcard"><video src="promo/ATT.mp4" muted loop playsinline preload="none" onmouseenter="this.play()" onmouseleave="this.pause()" onclick="this.paused?this.play():this.pause()"></video><b>Clock-in at the work site with a selfie</b><span class="ar">حضور بالموقع والصورة</span></div><div class="vcard"><video src="promo/ANN.mp4" muted loop playsinline preload="none" onmouseenter="this.play()" onmouseleave="this.pause()" onclick="this.paused?this.play():this.pause()"></video><b>Announcements people must confirm</b><span class="ar">إعلانات يؤكد الجميع قراءتها</span></div><div class="vcard"><video src="promo/ORG.mp4" muted loop playsinline preload="none" onmouseenter="this.play()" onmouseleave="this.pause()" onclick="this.paused?this.play():this.pause()"></video><b>Who can contact whom</b><span class="ar">من يتواصل مع من</span></div></div>
-  </div>
-</section>
+<section class="dark"><div class="wrap">
+ <h2>تحكّم كامل، وأمان على بياناتك</h2>
+ <p class="sub">كل موظف يرى ما يخصّه فقط، والإدارة تضبط الصلاحيات.</p>
+ <div class="grid">
+  <div class="card"><h3>أدوار وصلاحيات</h3><p>مدير ومحاسب ومبيعات وموظف، ولكل دور صفحاته. المدير ينشئ حسابات الموظفين بيوزر نيم وكلمة سر.</p></div>
+  <div class="card"><h3>أدوار مخصصة (المؤسسات)</h3><p>أنشئ دورًا باسمك مثل «لوجستيات» أو «مدير مبيعات» واختر له الصفحات التي تظهر له.</p></div>
+  <div class="card"><h3>سجل التصدير وإنهاء الجلسات</h3><p>اعرف من صدّر ماذا ومتى، وأنهِ جلسات كل الموظفين بضغطة إذا ضاع جهاز.</p></div>
+  <div class="card"><h3>خصوصية الموقع</h3><p>الموقع يُرى أثناء ساعات الدوام فقط، وخارجها لا يراه أحد.</p></div>
+ </div>
+</div></section>
 
-<section class="dark">
-  <div class="wrap">
-    <h2>Why teams switch to Kolna</h2>
-    <p class="sub">General chat apps were not built for families who need to reach each other, or for managers who need structure without spying.</p>
-    <table class="cmp">
-      <tr><th>Feature</th><th>Kolna</th><th>Ordinary chat apps</th></tr>
-      <tr><td>Ring that sounds on silent</td><td class="yes">Yes</td><td>No</td></tr>
-      <tr><td>Family and company spaces with different privacy rules</td><td class="yes">Yes</td><td>No</td></tr>
-      <tr><td>Location visible to managers in work hours only</td><td class="yes">Yes</td><td>No</td></tr>
-      <tr><td>Join by invite code, no phone number needed</td><td class="yes">Yes</td><td>Rarely</td></tr>
-      <tr><td>Attendance within a radius you set (from 10 m), with selfie</td><td class="yes">Yes</td><td>No</td></tr>
-    </table>
-  </div>
-</section>
+<section><div class="wrap">
+ <h2>صفحة عامة لشركتك (باقة المؤسسات)</h2>
+ <p class="sub">صفحة برابط باسم شركتك: من نحن، الخدمات، المشاريع، الوظائف، ونموذج «اتصل بنا». تصمّمها بألوانك وأشكالك، وتضع فيديو يعمل عند الفتح، وتختار مكان القائمة. تظهر عليها عبارة «صُنعت بكلنا».</p>
+</div></section>
 
-<section id="pricing">
-  <div class="wrap">
-    <div class="offer"><strong>Free trial · تجربة مجانية</strong> — try Kolna free for 10 days with every Advanced feature. A real account is needed (Google or your email). <span class="ar">جرّب كلنا مجانًا ١٠ أيام بكل مميزات Advanced، بحساب حقيقي.</span></div>
-    <h2>Simple pricing, in riyals</h2>
-    <p class="sub">One flat price per employee, billed yearly. Families and small chat groups stay free. Prices are in Saudi riyals. Any tax that applies is shown at checkout.</p>
-    <div class="price">
-      <div class="tier"><strong>Business</strong><div class="amt">140 <small>SAR / employee / year</small></div><span>≈ 12 SAR a month</span><span>Small teams · billed yearly</span><ul><li>Clock in/out inside a radius you set, with a selfie (one work site)</li><li>Announcements with “read &amp; agree”</li><li>Monthly Excel of attendance and hours</li><li>Workers create their own groups</li></ul><details><summary>See more (3)</summary><ul><li>Chat, voice notes, photos and files</li><li>Groups up to 30 people, with location sharing</li><li>Personal strong ring that works even on silent</li></ul></details><a class="btn g" style="display:flex;justify-content:center;margin-top:14px;color:inherit;border-color:currentColor" href="app/plans">Choose Business</a></div>
-      <div class="tier"><strong>Operation</strong><div class="amt">200 <small>SAR / employee / year</small></div><span>≈ 17 SAR a month</span><span>Field teams · billed yearly</span><ul><li>Everything in Business</li><li>Unlimited work sites, a different radius for each</li><li>Fake-GPS detection</li><li>Urgent alert that rings everyone, even on silent</li></ul><details><summary>See more (2)</summary><ul><li>Live team map during the shift</li><li>Advanced contact rules and exceptions</li></ul></details><a class="btn g" style="display:flex;justify-content:center;margin-top:14px;color:inherit;border-color:currentColor" href="app/plans">Choose Operation</a></div>
-      <div class="tier hot"><div class="pop">★ Popular</div><strong>Advanced</strong><div class="amt">240 <small>SAR / employee / year</small></div><span>≈ 20 SAR a month</span><span>Multi-level companies · billed yearly</span><ul><li>Everything in Operation</li><li>Multi-level team structure (managers over managers)</li><li>Each manager sees the attendance and live map of his own team only</li></ul><a class="btn p" style="display:flex;justify-content:center;margin-top:14px;" href="app/plans">Choose Advanced</a></div>
-      <div class="tier"><strong>Enterprise</strong><div class="amt">300 <small>SAR / employee / year</small></div><span>≈ 25 SAR a month</span><span>300+ employees · billed yearly</span><ul><li>Everything in Advanced</li><li>Built for companies of 300 employees and more</li><li>Direct support from the Kolna team</li></ul><a class="btn g" style="display:flex;justify-content:center;margin-top:14px;color:inherit;border-color:currentColor" href="app/plans">Choose Enterprise</a></div>
-    </div>
-    <div class="langs"><span class="ar">العربية</span><span>English</span><span>हिन्दी</span><span class="ar">اردو</span><span>বাংলা</span><span>Filipino</span></div>
-  </div>
-</section>
+<section id="plans" style="background:#fff"><div class="wrap">
+ <h2>الباقات</h2>
+ <p class="sub">السعر لكل موظف في السنة، يُدفع مرة واحدة. الأسعار بالريال السعودي، وتظهر الضريبة (إن وُجدت) في صفحة الدفع قبل أن تدفع.</p>
+ <div class="price">
+  <div class="tier"><h3>الأعمال</h3><div class="amt">140 <small>ريال / موظف / سنة</small></div><div style="color:var(--m)">للفرق الصغيرة · ≈ 12 ريال شهريًا</div>
+   <ul><li>حضور وانصراف بالموقع والسيلفي</li><li>طلبات وموافقات</li><li>رواتب وتقارير وإجازات</li><li>مهام وإعلانات</li></ul><div class="trial">تجربة مجانية 5 أيام</div></div>
+  <div class="tier"><h3>التشغيل</h3><div class="amt">200 <small>ريال / موظف / سنة</small></div><div style="color:var(--m)">للفرق الميدانية · ≈ 17 ريال شهريًا</div>
+   <ul><li>كل مزايا الأعمال</li><li>عملاء وعروض وفواتير داخلية</li><li>مخزون ومشتريات ومشاريع</li><li>مساعد ذكي وسلامة وتوظيف</li></ul><div class="trial">تجربة مجانية 3 أيام</div></div>
+  <div class="tier hot"><span class="pop">★ الأكثر طلبًا</span><h3>المتقدمة</h3><div class="amt">240 <small>ريال / موظف / سنة</small></div><div style="color:var(--m)">للشركات متعددة المستويات · ≈ 20 ريال شهريًا</div>
+   <ul><li>كل مزايا التشغيل</li><li>هيكل بعدة مستويات</li><li>كل مدير يرى فريقه فقط</li><li>خريطة مباشرة لكل فريق</li></ul><div class="trial">تجربة مجانية يوم واحد</div></div>
+  <div class="tier"><h3>المؤسسات</h3><div class="amt">300 <small>ريال / موظف / سنة</small></div><div style="color:var(--m)">للشركات الكبيرة · ≈ 25 ريال شهريًا</div>
+   <ul><li>كل مزايا المتقدمة</li><li>أدوار مخصصة بصفحات تحددها</li><li>صفحة عامة لشركتك بتصميمك</li><li>دعم مباشر من فريق كلنا</li></ul><div class="trial">تجربة مجانية 5 ساعات</div></div>
+ </div>
+ <p class="note" style="color:var(--m)">أثناء التجربة المجانية يستخدم المدير التطبيق وحده ويمكنه معاينة التطبيق كما يراه الموظف. إضافة الموظفين تبدأ مع الاشتراك.</p>
+</div></section>
 
-<section id="compare" class="dark">
-  <div class="wrap">
-    <h2>One app instead of three <span class="ar" style="color:var(--o)">· بدلًا من ٣ تطبيقات</span></h2>
-    <p class="sub">Companies usually pay for a chat app, an attendance app and a push-to-talk or alerts app separately. Kolna puts the essentials in one plan, in your workers' languages.</p>
-    <table class="cmp">
-      <tr><th>For 100 employees, per year</th><th>About</th></tr>
-      <tr><td><b>Kolna Business</b> — chat, strong ring, attendance within a radius you set (from 10 m) with selfie, Excel, acknowledged announcements</td><td class="yes">14,000 SAR <small>(140 SAR per employee, billed yearly)</small></td></tr>
-      <tr><td>Typical attendance / time-tracking apps</td><td>≈ 840 – 1,680 SAR</td></tr>
-      <tr><td>Typical frontline communication apps</td><td>≈ 1,875 – 2,250 SAR</td></tr>
-      <tr><td>Typical push-to-talk &amp; alert apps</td><td>≈ 2,550 SAR</td></tr>
-    </table>
-    <p style="color:#9C97B5;font-size:13px;margin-top:14px">Approximate public list prices for annual billing in 2026, converted at 3.75 SAR per USD; real quotes vary.</p>
-  </div>
-</section>
+<section><div class="wrap">
+ <h2>ابدأ في دقائق</h2>
+ <div class="steps">
+  <div class="card"><h3>أنشئ شركتك</h3><p>سجّل الدخول وسمِّ شركتك.</p></div>
+  <div class="card"><h3>أضف فريقك</h3><p>أنشئ لكل موظف اسم مستخدم وكلمة سر.</p></div>
+  <div class="card"><h3>حدّد موقع العمل</h3><p>ثم ساعات الدوام والاستراحة.</p></div>
+  <div class="card"><h3>اعمل</h3><p>الحضور والطلبات والمهام تبدأ من اليوم الأول.</p></div>
+ </div>
+ <div class="btns"><a class="btn p" href="app/">جرّب كلنا الآن</a></div>
+ <div class="en"><b>Kolna</b> is a company work app: location-based attendance (works offline), requests and approvals, payroll, tasks, clients, quotes and invoices, stock, projects, safety, an AI work assistant and team chat. <a href="app/">Open the web app</a>.</div>
+</div></section>
 
-<section id="see" class="dark">
-  <div class="wrap hero" style="padding:0">
-    <div>
-      <h2>Made for the people who matter</h2>
-      <p class="lead">Kolna keeps families and teams together: messages, voice notes, files, live location, and a strong ring that gets through when it really matters.</p>
-      <div class="btns"><a class="btn p" href="app/">Open Kolna on the web · افتح كلنا</a></div>
-    </div>
-    <div>
-<div class="phone"><div class="screen" dir="rtl">
-          <div class="b in ar">الغداء جاهز، تعالوا جميعًا</div>
-          <div class="b out ar">في الطريق، ١٠ دقائق</div>
-          <div class="b in">Report.pdf · 2 pages</div>
-          <div class="ringcard ar">🔔 أمي ترنّ عليك · الصوت يعمل حتى في الوضع الصامت</div>
-        </div></div>
-    </div>
-  </div>
-</section>
-
-<footer><div class="wrap">© Kolna. Android app and web app. Built with Expo, React Native, Supabase and LiveKit.</div><p style="text-align:center"><a href="privacy.html">Privacy Policy · سياسة الخصوصية</a></p></footer>
-</body>
-</html>
+<footer><div class="wrap"><span>© كلنا · Kolna</span><span><a href="privacy.html">سياسة الخصوصية</a></span></div></footer>
+</body></html>
