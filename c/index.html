@@ -44,12 +44,14 @@ rpc('get_company_page',{p_slug:slug}).then(function(d){
  document.body.className='m-'+(d.menu||'top');
  var items=d.items||[],by=function(k){return items.filter(function(i){return i.kind===k})};
  var secs=[],links=[];
+ var blocks=by('block');
  function cards(arr){return el('div',{class:'grid'},arr.map(function(i){return el('div',{class:'card'},[el('h3',{text:i.title}),i.details?el('p',{text:i.details}):null])}))}
  function add(id,title,node){secs.push(el('section',{id:id},[el('h2',{text:title}),node]));links.push([id,title])}
  if(d.about)add('about','من نحن',el('p',{class:'info',text:d.about}));
  if(d.services&&by('service').length)add('services','خدماتنا',cards(by('service')));
  if(d.projects&&by('project').length)add('projects','مشاريعنا',cards(by('project')));
  if(d.jobs&&by('job').length)add('jobs','الوظائف',cards(by('job')));
+ blocks.forEach(function(b,i){add('b'+i,b.title,el('p',{class:'info',text:b.details||''}))});
  if(d.contact){
   var box=el('div',{});var info=el('div',{class:'info'});
   if(d.phone)info.appendChild(el('div',{text:'الهاتف: '+d.phone}));
@@ -61,8 +63,12 @@ rpc('get_company_page',{p_slug:slug}).then(function(d){
   var f=el('form',{},[n,p,m,b,msg]);
   f.onsubmit=function(ev){ev.preventDefault();b.disabled=true;rpc('submit_inquiry',{p_slug:slug,p_name:n.value,p_phone:p.value,p_msg:m.value}).then(function(){msg.className='ok';msg.textContent='وصلتنا رسالتك، سنتواصل معك.';n.value=p.value=m.value=''}).catch(function(){msg.className='err';msg.textContent='تعذّر الإرسال. تأكد من البيانات وحاول لاحقًا.'}).then(function(){b.disabled=false})};
   box.appendChild(info);box.appendChild(f);add('contact','اتصل بنا',box)}
+
+ var hv=null;if(d.video){var ym=d.video.match(/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/);
+  if(ym)hv=el('iframe',{src:'https://www.youtube.com/embed/'+ym[1]+'?autoplay=1&mute=1&loop=1&playlist='+ym[1]+'&controls=0',allow:'autoplay; encrypted-media',style:'position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none'});
+  else if(/^https:\/\/[^ ]+\.mp4(\?.*)?$/i.test(d.video)){hv=el('video',{src:d.video,autoplay:'',muted:'',loop:'',playsinline:'',style:'position:absolute;inset:0;width:100%;height:100%;object-fit:cover'});hv.muted=true}}
  var nav=el('nav',{},[el('b',{text:d.name})].concat(links.map(function(l){return el('a',{href:'#'+l[0],text:l[1]})})));
- var main=el('main',{},[el('div',{class:'hero'},[el('h1',{text:d.name}),d.tagline?el('p',{text:d.tagline}):null])].concat(secs,[el('footer',{},[document.createTextNode('صُنعت هذه الصفحة بـ '),el('b',{text:'كلنا'})])]));
+ var main=el('main',{},[el('div',{class:'hero',style:'position:relative;overflow:hidden'},[hv,hv?el('div',{style:'position:absolute;inset:0;background:rgba(0,0,0,.45)'}):null,el('div',{style:'position:relative'},[el('h1',{text:d.name}),d.tagline?el('p',{text:d.tagline}):null])])].concat(secs,[el('footer',{},[document.createTextNode('صُنعت هذه الصفحة بـ '),el('b',{text:'كلنا'})])]));
  app.appendChild(nav);app.appendChild(main);
 }).catch(function(){document.getElementById('app').textContent='تعذّر تحميل الصفحة.'});
 </script></body></html>
