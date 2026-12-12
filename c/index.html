@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>…</title>
+<style>
+:root{--p:#F97316;--a:#111827;--r:16px;--bg:#fff;--tx:#111827;--mu:#6b7280;--ln:#e5e7eb}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:var(--tx);background:var(--bg)}
+#app{min-height:100vh;display:flex;flex-direction:column}
+nav{display:flex;gap:6px;background:var(--a);padding:10px 14px;position:sticky;z-index:5;flex-wrap:wrap;align-items:center}
+nav b{color:#fff;font-size:17px;margin-inline-end:12px}
+nav a{color:#fff;text-decoration:none;padding:7px 14px;border-radius:var(--r);font-size:14px;opacity:.9}
+nav a:hover{background:var(--p);opacity:1}
+body.m-top nav{top:0}
+body.m-bottom #app{flex-direction:column-reverse}body.m-bottom nav{bottom:0;top:auto;justify-content:center;position:sticky}
+body.m-left #app,body.m-right #app{flex-direction:row}
+body.m-left nav,body.m-right nav{flex-direction:column;align-items:stretch;width:210px;height:100vh;position:sticky;top:0;flex-shrink:0}
+body.m-right #app{flex-direction:row}body.m-left #app{flex-direction:row-reverse}
+main{flex:1;min-width:0}
+.hero{background:linear-gradient(135deg,var(--p),var(--a));color:#fff;padding:64px 22px;text-align:center}
+.hero h1{margin:0 0 10px;font-size:34px}.hero p{margin:0;font-size:18px;opacity:.92}
+section{padding:34px 22px;max-width:960px;margin:auto}
+section h2{margin:0 0 16px;font-size:22px;border-inline-start:5px solid var(--p);padding-inline-start:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{border:1px solid var(--ln);border-radius:var(--r);padding:16px;background:#fff}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--mu);font-size:14px;line-height:1.6}
+form{display:grid;gap:10px;max-width:520px}
+input,textarea{font:inherit;padding:12px 14px;border:1px solid var(--ln);border-radius:var(--r);width:100%}
+button{font:inherit;font-weight:700;background:var(--p);color:#fff;border:0;border-radius:var(--r);padding:13px;cursor:pointer}
+.info{color:var(--mu);line-height:2}.info a{color:var(--p);text-decoration:none;font-weight:700}
+footer{text-align:center;padding:22px;color:var(--mu);font-size:13px;border-top:1px solid var(--ln)}footer b{color:var(--p)}
+.ok{color:#16a34a;font-weight:700}.err{color:#dc2626;font-weight:700}
+@media(max-width:700px){body.m-left nav,body.m-right nav{width:100%;height:auto;flex-direction:row;position:sticky;top:0}body.m-left #app,body.m-right #app{flex-direction:column}.hero h1{font-size:26px}}
+</style></head><body><div id="app"><div style="padding:40px;text-align:center">…</div></div>
+<script>
+var URL_='https://inxjifgfprjlasurftke.supabase.co',KEY='sb_publishable_-PqaJYUeTHGKKF_ZTbANEg_mTv_jUlw';
+var slug=(new URLSearchParams(location.search).get('s')||'').toLowerCase();
+function rpc(n,b){return fetch(URL_+'/rest/v1/rpc/'+n,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.ok?r.json():r.json().then(function(e){throw e})})}
+function el(t,props,kids){var e=document.createElement(t);for(var k in (props||{})){if(k==='text')e.textContent=props[k];else if(k==='href'){e.setAttribute('href',props[k])}else e.setAttribute(k,props[k])}(kids||[]).forEach(function(c){if(c)e.appendChild(c)});return e}
+var RAD={sharp:'2px',soft:'12px',round:'28px'};
+rpc('get_company_page',{p_slug:slug}).then(function(d){
+ var app=document.getElementById('app');app.textContent='';
+ if(!d){app.appendChild(el('div',{style:'padding:60px;text-align:center',text:'الصفحة غير متاحة.'}));return}
+ document.title=d.name;var rs=document.documentElement.style;
+ if(/^#[0-9a-f]{6}$/i.test(d.primary))rs.setProperty('--p',d.primary);if(/^#[0-9a-f]{6}$/i.test(d.accent))rs.setProperty('--a',d.accent);rs.setProperty('--r',RAD[d.radius]||'12px');
+ document.body.className='m-'+(d.menu||'top');
+ var items=d.items||[],by=function(k){return items.filter(function(i){return i.kind===k})};
+ var secs=[],links=[];
+ function cards(arr){return el('div',{class:'grid'},arr.map(function(i){return el('div',{class:'card'},[el('h3',{text:i.title}),i.details?el('p',{text:i.details}):null])}))}
+ function add(id,title,node){secs.push(el('section',{id:id},[el('h2',{text:title}),node]));links.push([id,title])}
+ if(d.about)add('about','من نحن',el('p',{class:'info',text:d.about}));
+ if(d.services&&by('service').length)add('services','خدماتنا',cards(by('service')));
+ if(d.projects&&by('project').length)add('projects','مشاريعنا',cards(by('project')));
+ if(d.jobs&&by('job').length)add('jobs','الوظائف',cards(by('job')));
+ if(d.contact){
+  var box=el('div',{});var info=el('div',{class:'info'});
+  if(d.phone)info.appendChild(el('div',{text:'الهاتف: '+d.phone}));
+  if(d.email)info.appendChild(el('div',{text:'البريد: '+d.email}));
+  if(d.whatsapp&&/^[0-9+]{5,20}$/.test(d.whatsapp))info.appendChild(el('div',{},[el('a',{href:'https://wa.me/'+d.whatsapp.replace(/\D/g,''),target:'_blank',rel:'noopener',text:'واتساب'})]));
+  if(d.address)info.appendChild(el('div',{text:'العنوان: '+d.address}));
+  var n=el('input',{placeholder:'الاسم',maxlength:80}),p=el('input',{placeholder:'رقم الجوال (اختياري)',maxlength:30}),m=el('textarea',{placeholder:'رسالتك أو طلبك',rows:4,maxlength:800}),msg=el('div',{});
+  var b=el('button',{type:'submit',text:'إرسال'});
+  var f=el('form',{},[n,p,m,b,msg]);
+  f.onsubmit=function(ev){ev.preventDefault();b.disabled=true;rpc('submit_inquiry',{p_slug:slug,p_name:n.value,p_phone:p.value,p_msg:m.value}).then(function(){msg.className='ok';msg.textContent='وصلتنا رسالتك، سنتواصل معك.';n.value=p.value=m.value=''}).catch(function(){msg.className='err';msg.textContent='تعذّر الإرسال. تأكد من البيانات وحاول لاحقًا.'}).then(function(){b.disabled=false})};
+  box.appendChild(info);box.appendChild(f);add('contact','اتصل بنا',box)}
+ var nav=el('nav',{},[el('b',{text:d.name})].concat(links.map(function(l){return el('a',{href:'#'+l[0],text:l[1]})})));
+ var main=el('main',{},[el('div',{class:'hero'},[el('h1',{text:d.name}),d.tagline?el('p',{text:d.tagline}):null])].concat(secs,[el('footer',{},[document.createTextNode('صُنعت هذه الصفحة بـ '),el('b',{text:'كلنا'})])]));
+ app.appendChild(nav);app.appendChild(main);
+}).catch(function(){document.getElementById('app').textContent='تعذّر تحميل الصفحة.'});
+</script></body></html>
