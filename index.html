@@ -87,7 +87,7 @@ footer{padding:36px 0;color:var(--m);font-size:14px;border-top:1px solid var(--l
  <p class="sub">هذه الشاشات الرئيسية فقط. خلفها كتالوج كامل من الوحدات، لكل بند سجلاته. <a href="guide/">شاهد طريقة التشغيل خطوة بخطوة</a>.</p>
  <div id="lmods" style="display:flex;flex-wrap:wrap;gap:8px"></div>
 </div></section>
-<script>fetch('guide/catalog.json').then(r=>r.json()).then(C=>{document.getElementById('lm').textContent=C.length;document.getElementById('li').textContent=C.reduce((a,x)=>a+x[2].length,0);document.getElementById('lmods').innerHTML=C.map(x=>'<a href="guide/#modules" style="text-decoration:none;background:var(--s);border:1px solid #F3E6DE;color:#14121F;padding:7px 14px;border-radius:18px;font-size:14px">'+x[1]+'</a>').join('')})</script>
+<script>fetch('guide/catalog.json').then(r=>r.json()).then(C=>{document.getElementById('lm').textContent=C.length;document.getElementById('li').textContent=C.reduce((a,x)=>a+x[2].length,0);document.getElementById('lmods').innerHTML=C.map(x=>'<a href="guide/#modules" style="text-decoration:none;background:var(--s);border:1px solid var(--ln);color:var(--t);padding:7px 14px;border-radius:18px;font-size:14px">'+x[1]+'</a>').join('')})</script>
 
 
 <section class="dark"><div class="wrap">
