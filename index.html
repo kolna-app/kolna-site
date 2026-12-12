@@ -49,7 +49,7 @@ footer{padding:36px 0;color:var(--m);font-size:14px;border-top:1px solid var(--l
   <div>
    <h1>أدِر شركتك من <em>تطبيق واحد</em></h1>
    <p class="lead">حضور وانصراف بالموقع، طلبات وموافقات، رواتب وتقارير، مهام وعملاء وفواتير ومخزون، ومساعد ذكي يرتّب يومك. وكل ذلك بالعربية.</p>
-   <div class="btns"><a class="btn p" href="app/">ابدأ مجانًا على الويب</a><a class="btn g" href="#plans">الباقات والأسعار</a></div>
+   <div class="btns"><a class="btn p" href="app/">ابدأ مجانًا على الويب</a><a class="btn g" href="#plans">الباقات والأسعار</a><a class="btn g" href="guide/">طريقة التشغيل</a></div>
    <p class="note">التجربة المجانية لكل باقة، بدون بطاقة دفع.</p>
   </div>
   <div><div class="phone"><div class="screen">
@@ -81,6 +81,13 @@ footer{padding:36px 0;color:var(--m);font-size:14px;border-top:1px solid var(--l
   <div class="card"><div class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#C2410C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2.5h7.5A2.5 2.5 0 0 1 21 10v7.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/></svg></div><h3>1790 بندًا في 34 وحدة</h3><p>موسوعة عمل منظمة تحتفظ فيها بسجلات كل قسم بالحالة والتاريخ والمبلغ.</p></div>
  </div>
 </div></section>
+<section><div class="wrap">
+ <h2>و<span id="lm">34</span> وحدة أخرى، <span id="li">1792</span> بندًا</h2>
+ <p class="sub">هذه الشاشات الرئيسية فقط. خلفها كتالوج كامل من الوحدات، لكل بند سجلاته. <a href="guide/">شاهد طريقة التشغيل خطوة بخطوة</a>.</p>
+ <div id="lmods" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+</div></section>
+<script>fetch('guide/catalog.json').then(r=>r.json()).then(C=>{document.getElementById('lm').textContent=C.length;document.getElementById('li').textContent=C.reduce((a,x)=>a+x[2].length,0);document.getElementById('lmods').innerHTML=C.map(x=>'<a href="guide/#modules" style="text-decoration:none;background:#fff;border:1px solid #F3E6DE;color:#14121F;padding:7px 14px;border-radius:18px;font-size:14px">'+x[1]+'</a>').join('')})</script>
+
 
 <section class="dark"><div class="wrap">
  <h2>تحكّم كامل، وأمان على بياناتك</h2>
