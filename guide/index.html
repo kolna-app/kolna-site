@@ -31,6 +31,7 @@ section.f:nth-of-type(even){flex-direction:row-reverse}
 .sc .g{color:#16A34A;font-weight:800}.sc .rd{color:#DC2626;font-weight:800}.sc .bar{height:7px;border-radius:4px;background:var(--ln);overflow:hidden}.sc .bar i{display:block;height:100%;background:var(--o)}
 .sc svg{width:100%;height:auto}
 h2.sec{font-size:26px;margin:40px 0 6px}.sub{color:var(--m);margin:0 0 16px}
+.ov{position:fixed;inset:0;background:rgba(5,8,20,.82);z-index:50;display:none;overflow:auto;padding:24px 16px}.ov.on{display:block}.ovb{max-width:900px;margin:0 auto;background:var(--s);border:1px solid var(--ln);border-radius:18px;padding:18px 20px}.ovb h3{margin:0 0 4px;font-size:22px}.ovb ol{columns:2 260px;column-gap:24px;margin:12px 0 0;padding:0 22px 0 0;font-size:14px;line-height:1.9}.ovx{float:left;background:var(--ln);border:0;color:inherit;border-radius:10px;padding:8px 14px;font:inherit;cursor:pointer}
 .mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
 .mod{background:var(--s);border:1px solid var(--ln);border-radius:14px;padding:12px 14px}.mod b{display:block;font-size:15px}.mod span{font-size:12.5px;color:var(--m)}
 .mod ul{margin:8px 0 0;padding:0 16px 0 0;font-size:12.5px;color:var(--m);display:none}.mod.open ul{display:block}.mod{cursor:pointer}
@@ -107,6 +108,6 @@ function phone(m){let b='<div class="t">'+m.t+'</div>';
  return '<div class="shot"><div class="ph"><div class="sc">'+b+'</div></div></div>'}
 document.getElementById('feats').innerHTML=F.map(f=>'<section class="f" id="'+f.id+'"><div class="txt"><span class="tag">'+f.tag+'</span><h2>'+f.t+'</h2><ol>'+f.s.map(x=>'<li><span>'+x+'</span></li>').join('')+'</ol><span class="who">'+f.who+'</span></div>'+phone(f.m)+'</section>').join('');
 document.getElementById('toc').innerHTML=F.map(f=>'<a href="#'+f.id+'">'+f.t.split(' ')[0]+(f.t.split(' ')[1]&&f.t.split(' ')[1]!=='و'?' '+f.t.split(' ')[1]:'')+'</a>').join('')+'<a href="#modules">كل الوحدات</a>';
-fetch('catalog.json').then(r=>r.json()).then(C=>{document.getElementById('mc').textContent=C.length;document.getElementById('ic').textContent=C.reduce((a,x)=>a+x[2].length,0);
- document.getElementById('mods').innerHTML=C.map(x=>'<div class="mod" onclick="this.classList.toggle(\'open\')"><b>'+x[1]+'</b><span>'+x[2].length+' بندًا</span><ul>'+x[2].slice(0,8).map(i=>'<li>'+i+'</li>').join('')+'<li>…</li></ul></div>').join('')});
-</script></body></html>
+fetch('catalog.json').then(r=>r.json()).then(C=>{window.openMod=function(i){var x=C[i];document.getElementById('ovt').textContent=x[1]+' ('+x[2].length+' بندًا)';document.getElementById('ovl').innerHTML=x[2].map(function(t){return '<li>'+t+'</li>'}).join('');document.getElementById('ov').classList.add('on')};document.getElementById('mc').textContent=C.length;document.getElementById('ic').textContent=C.reduce((a,x)=>a+x[2].length,0);
+ document.getElementById('mods').innerHTML=C.map((x,k)=>'<div class="mod" onclick="openMod('+k+')"><b>'+x[1]+'</b><span>'+x[2].length+' بندًا</span></div>').join('')});
+</script><div class="ov" id="ov" onclick="if(event.target===this)this.classList.remove('on')"><div class="ovb"><button class="ovx" onclick="document.getElementById('ov').classList.remove('on')">رجوع ✕</button><h3 id="ovt"></h3><ol id="ovl"></ol></div></div><script>addEventListener('keydown',function(e){if(e.key==='Escape')document.getElementById('ov').classList.remove('on')})</script></body></html>
