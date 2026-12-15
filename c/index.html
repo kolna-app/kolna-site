@@ -36,9 +36,41 @@ var slug=(new URLSearchParams(location.search).get('s')||'').toLowerCase();
 function rpc(n,b){return fetch(URL_+'/rest/v1/rpc/'+n,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.ok?r.json():r.json().then(function(e){throw e})})}
 function el(t,props,kids){var e=document.createElement(t);for(var k in (props||{})){if(k==='text')e.textContent=props[k];else if(k==='href'){e.setAttribute('href',props[k])}else e.setAttribute(k,props[k])}(kids||[]).forEach(function(c){if(c)e.appendChild(c)});return e}
 var RAD={sharp:'2px',soft:'12px',round:'28px'};
+
+function num(v,a,b,d){v=Number(v);return isFinite(v)?Math.max(a,Math.min(b,v)):d}
+function col(v,d){return typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v)?v:d}
+function safeLink(u){if(typeof u!=='string')return '';u=u.trim();return /^(https:\/\/|#|tel:|mailto:)/i.test(u)?u:''}
+function img(u){return typeof u==='string'&&/^https:\/\//i.test(u)?u:''}
+function renderLayout(d){
+ var L=d.layout,app=document.getElementById('app');app.textContent='';document.title=d.name;
+ var H=num(L.h,300,4000,1200),W=1200,root=el('div',{style:'position:relative;width:100%;overflow:hidden;background:'+col(L.bg,'#ffffff')});
+ var stage=el('div',{style:'position:absolute;left:0;top:0;width:'+W+'px;height:'+H+'px;transform-origin:top left;direction:rtl;font-family:Tahoma,Arial,sans-serif'});
+ if(img(L.bgImg))stage.appendChild(el('img',{src:img(L.bgImg),alt:'',style:'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:'+num(L.bgOp,5,100,100)/100+';filter:blur('+num(L.bgBlur,0,30,0)+'px)'}));
+ (L.els||[]).slice(0,200).forEach(function(e){
+  var t=e.t,box='position:absolute;box-sizing:border-box;left:'+num(e.x,-2000,4000,0)+'px;top:'+num(e.y,-2000,6000,0)+'px;width:'+num(e.w,10,4000,100)+'px;height:'+num(e.h,10,6000,50)+'px;border-radius:'+num(e.r,0,999,0)+'px;';
+  var fs='font-size:'+num(e.fs,8,120,16)+'px;color:'+col(e.color,'#111827')+';font-weight:'+(e.bold?800:500)+';';
+  var fill=e.fill?'background:'+col(e.fill,'transparent')+';':'';var lk=safeLink(e.link);var n;
+  if(t==='text'){n=el(lk?'a':'div',{style:box+fs+fill+'padding:6px;text-align:'+({center:'center',left:'left'}[e.align]||'right')+';white-space:pre-wrap;line-height:1.4;overflow:hidden;text-decoration:none'});n.textContent=String(e.text||'');if(lk)n.setAttribute('href',lk)}
+  else if(t==='button'){n=el(lk?'a':'div',{style:box+fs+fill+'display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;cursor:pointer'});n.textContent=String(e.text||'');if(lk){n.setAttribute('href',lk);if(/^https:/i.test(lk)){n.setAttribute('target','_blank');n.setAttribute('rel','noopener')}}}
+  else if(t==='image'){n=el('div',{style:box+'overflow:hidden'});if(img(e.img))n.appendChild(el('img',{src:img(e.img),alt:'',style:'width:100%;height:100%;object-fit:cover;opacity:'+num(e.op,5,100,100)/100+';filter:blur('+num(e.blur,0,30,0)+'px)'}))}
+  else if(t==='box'){n=el('div',{style:box+fill+'opacity:'+num(e.op,5,100,100)/100})}
+  else if(t==='menu'){n=el('div',{style:box+fs+fill+'padding:16px;overflow:auto;display:flex;gap:14px;flex-direction:'+(e.dir==='h'?'row':'column')+';align-items:'+(e.dir==='h'?'center':'stretch')});
+   var b=el('b',{style:'font-size:'+(num(e.fs,8,120,16)+4)+'px'});b.textContent=String(e.text||'');n.appendChild(b);
+   String(e.lines||'').split('\n').slice(0,20).forEach(function(l){var p=l.split('|'),h=safeLink(p[1]||''),a=el(h?'a':'span',{style:'color:inherit;text-decoration:none'});a.textContent=p[0];if(h)a.setAttribute('href',h);n.appendChild(a)})}
+  else if(t==='jobs'){n=el('div',{id:'jobs',style:box+fs+fill+'padding:16px;overflow:auto;border:1px solid #e5e7eb'});var hh=el('b',{style:'font-size:'+(num(e.fs,8,120,16)+4)+'px;display:block;margin-bottom:10px'});hh.textContent=String(e.text||'');n.appendChild(hh);
+   var js=(d.items||[]).filter(function(i){return i.kind==='job'});if(!js.length){var z=el('div',{style:'opacity:.6'});z.textContent='لا توجد وظائف متاحة حاليًا.';n.appendChild(z)}
+   js.forEach(function(j){var c=el('div',{style:'border:1px solid #e5e7eb;border-radius:12px;padding:10px 12px;margin-bottom:8px'});var a=el('b');a.textContent=j.title;c.appendChild(a);if(j.details){var p=el('div',{style:'opacity:.75;margin-top:4px;white-space:pre-wrap'});p.textContent=j.details;c.appendChild(p)}n.appendChild(c)})}
+  else if(t==='contact'){n=el('div',{id:'contact',style:box+fs+fill+'padding:16px;overflow:auto;border:1px solid #e5e7eb'});var ch=el('b',{style:'font-size:'+(num(e.fs,8,120,16)+4)+'px;display:block;margin-bottom:10px'});ch.textContent=String(e.text||'');n.appendChild(ch);
+   var inf=[d.phone&&'الهاتف: '+d.phone,d.email&&'البريد: '+d.email,d.address&&'العنوان: '+d.address].filter(Boolean);inf.forEach(function(x){var r=el('div',{style:'opacity:.8;margin-bottom:4px'});r.textContent=x;n.appendChild(r)});
+   if(d.contact){var st='width:100%;box-sizing:border-box;padding:9px;margin:5px 0;border:1px solid #d1d5db;border-radius:8px;font:inherit';var ni=el('input',{placeholder:'الاسم',maxlength:80,style:st}),pi=el('input',{placeholder:'رقم الجوال (اختياري)',maxlength:30,style:st}),mi=el('textarea',{placeholder:'رسالتك',rows:3,maxlength:800,style:st}),bt=el('button',{type:'submit',style:'padding:9px 20px;border:0;border-radius:10px;background:'+col(d.primary,'#F97316')+';color:#fff;font-weight:700;cursor:pointer'}),ms=el('div');bt.textContent='إرسال';
+    var f=el('form',{},[ni,pi,mi,bt,ms]);f.onsubmit=function(ev){ev.preventDefault();bt.disabled=true;rpc('submit_inquiry',{p_slug:slug,p_name:ni.value,p_phone:pi.value,p_msg:mi.value}).then(function(){ms.textContent='وصلتنا رسالتك، سنتواصل معك.';ni.value=pi.value=mi.value=''}).catch(function(){ms.textContent='تعذّر الإرسال. تأكد من البيانات.'}).then(function(){bt.disabled=false})};n.appendChild(f)}}
+  if(n)stage.appendChild(n)});
+ root.appendChild(stage);app.appendChild(root);
+ function fit(){var s=Math.min(window.innerWidth/W,1.6);stage.style.transform='scale('+s+')';root.style.height=(H*s)+'px'}fit();window.addEventListener('resize',fit)}
 rpc('get_company_page',{p_slug:slug}).then(function(d){
  var app=document.getElementById('app');app.textContent='';
  if(!d){app.appendChild(el('div',{style:'padding:60px;text-align:center',text:'الصفحة غير متاحة.'}));return}
+ if(d.layout&&Array.isArray(d.layout.els)){renderLayout(d);return}
  document.title=d.name;var rs=document.documentElement.style;
  if(/^#[0-9a-f]{6}$/i.test(d.primary))rs.setProperty('--p',d.primary);if(/^#[0-9a-f]{6}$/i.test(d.accent))rs.setProperty('--a',d.accent);rs.setProperty('--r',RAD[d.radius]||'12px');
  document.body.className='m-'+(d.menu||'top');
