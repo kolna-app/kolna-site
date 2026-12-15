@@ -76,7 +76,7 @@ function one(d,L){
 rpc('get_company_page',{p_slug:slug}).then(function(d){
  var app=document.getElementById('app');app.textContent='';
  if(!d){app.appendChild(el('div',{style:'padding:60px;text-align:center',text:'الصفحة غير متاحة.'}));return}
- if(d.layout&&Array.isArray(d.layout.els)){renderLayout(d);return}
+ if(d.layout&&(Array.isArray(d.layout.els)||Array.isArray(d.layout.pages))){renderLayout(d);return}
  document.title=d.name;var rs=document.documentElement.style;
  if(/^#[0-9a-f]{6}$/i.test(d.primary))rs.setProperty('--p',d.primary);if(/^#[0-9a-f]{6}$/i.test(d.accent))rs.setProperty('--a',d.accent);rs.setProperty('--r',RAD[d.radius]||'12px');
  document.body.className='m-'+(d.menu||'top');
