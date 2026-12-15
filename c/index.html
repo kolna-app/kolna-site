@@ -63,6 +63,14 @@ function one(d,L){
   else if(t==='menu'){n=el('div',{style:box+fs+fill+'padding:16px;overflow:auto;display:flex;gap:14px;flex-direction:'+(e.dir==='h'?'row':'column')+';align-items:'+(e.dir==='h'?'center':'stretch')});
    var b=el('b',{style:'font-size:'+(num(e.fs,8,120,16)+4)+'px'});b.textContent=String(e.text||'');n.appendChild(b);
    String(e.lines||'').split('\n').slice(0,20).forEach(function(l){var p=l.split('|'),h=safeLink(p[1]||''),a=el(h?'a':'span',{style:'color:inherit;text-decoration:none'});a.textContent=p[0];if(h)a.setAttribute('href',h);n.appendChild(a)})}
+  else if(t==='stats'||t==='cards'){n=el('div',{style:box+fs+fill+'padding:14px;overflow:auto'});
+   if(t==='cards'&&e.text){var ct=el('b',{style:'display:block;text-align:center;font-size:'+(num(e.fs,8,120,16)+6)+'px;margin-bottom:10px'});ct.textContent=String(e.text);n.appendChild(ct)}
+   var rows=String(e.lines||'').split('\n').filter(Boolean).slice(0,6);var g=el('div',{style:'display:grid;gap:12px;text-align:center;grid-template-columns:repeat('+Math.max(rows.length,1)+',1fr)'});
+   rows.forEach(function(l){var p=l.split('|'),c=el('div',{style:t==='cards'?'background:#fff;border-radius:12px;padding:12px':''}),a1=el('b',{style:'display:block;font-size:'+(t==='stats'?num(e.fs,8,120,16)*2:num(e.fs,8,120,16)+2)+'px'}),b1=el('span',{style:'opacity:.75'});a1.textContent=p[0];b1.textContent=p[1]||'';c.appendChild(a1);c.appendChild(b1);g.appendChild(c)});n.appendChild(g)}
+  else if(t==='footer'){n=el('div',{style:box+fs+fill+'padding:20px;overflow:hidden;display:flex;flex-direction:column;gap:12px;align-items:center'});
+   var fl=el('div',{style:'display:flex;gap:24px;flex-wrap:wrap;justify-content:center'});
+   String(e.lines||'').split('\n').slice(0,12).forEach(function(l){var p=l.split('|'),h=safeLink(p[1]||''),a2=el(h?'a':'span',{style:'color:inherit;text-decoration:none;font-weight:700'});a2.textContent=p[0];if(h)a2.setAttribute('href',h);fl.appendChild(a2)});
+   var cp=el('span',{style:'opacity:.7'});cp.textContent=String(e.text||'');n.appendChild(fl);n.appendChild(cp)}
   else if(t==='jobs'){n=el('div',{id:'jobs',style:box+fs+fill+'padding:16px;overflow:auto;border:1px solid #e5e7eb'});var hh=el('b',{style:'font-size:'+(num(e.fs,8,120,16)+4)+'px;display:block;margin-bottom:10px'});hh.textContent=String(e.text||'');n.appendChild(hh);
    var js=(d.items||[]).filter(function(i){return i.kind==='job'});if(!js.length){var z=el('div',{style:'opacity:.6'});z.textContent='لا توجد وظائف متاحة حاليًا.';n.appendChild(z)}
    js.forEach(function(j){var c=el('div',{style:'border:1px solid #e5e7eb;border-radius:12px;padding:10px 12px;margin-bottom:8px'});var a=el('b');a.textContent=j.title;c.appendChild(a);if(j.details){var p=el('div',{style:'opacity:.75;margin-top:4px;white-space:pre-wrap'});p.textContent=j.details;c.appendChild(p)}n.appendChild(c)})}
