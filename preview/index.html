@@ -1,30 +1,30 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="dark">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Helmo — معاينة التصميم الجديد</title>
 <link rel="icon" href="../icon-180.png">
 <style>
-:root{--lime:#9BE915;--navy:#070A33;--ink:#0A0D2E}
-[data-theme=dark]{--bg:#070A33;--s1:#0F1347;--s2:#1A1E52;--tx:#F3F5FF;--mu:#9AA0D0;--ln:#262B6B;--glow:rgba(155,233,21,.25)}
-[data-theme=light]{--bg:#F6F7FB;--s1:#fff;--s2:#EEF0F6;--tx:#0A0D2E;--mu:#5B6190;--ln:#DDE0EE;--glow:rgba(155,233,21,.35)}
+:root{--navy:#070A33}
+[data-theme=dark]{--lime:#9FB0FF;--on:#070A33;--bg:#070A33;--s1:#0F1347;--s2:#1A1E52;--tx:#F3F5FF;--mu:#9AA0D0;--ln:#262B6B;--glow:rgba(159,176,255,.18)}
+[data-theme=light]{--lime:#1B1F6B;--on:#fff;--bg:#fff;--s1:#fff;--s2:#F3F4F9;--tx:#0A0D2E;--mu:#5B6190;--ln:#DDE0EE;--glow:rgba(27,31,107,.14)}
 *{box-sizing:border-box;margin:0}
 body{background:var(--bg);color:var(--tx);font-family:system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.5;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1120px;margin:auto;padding:0 18px}
 nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 80%,transparent);border-bottom:1px solid var(--ln)}
 nav .wrap{display:flex;align-items:center;gap:14px;height:62px}
-.logo{display:flex;align-items:center;gap:9px;font-weight:900;font-size:20px;letter-spacing:.5px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:900;font-size:20px;letter-spacing:0}
 .logo img{width:34px;height:34px;border-radius:9px}
 nav .links{display:flex;gap:18px;color:var(--mu);font-size:14px;margin-inline-start:18px}
 nav .links a:hover{color:var(--tx)}
 .sp{flex:1}
 .btn{border:1px solid var(--ln);background:var(--s1);color:var(--tx);padding:9px 16px;border-radius:12px;font-weight:700;font-size:14px;cursor:pointer;transition:.2s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px var(--glow)}
-.btn.p{background:var(--lime);color:#0A0D2E;border-color:var(--lime)}
+.btn.p{background:var(--lime);color:var(--on);border-color:var(--lime)}
 .ib{width:38px;padding:9px 0;text-align:center}
 .hero{text-align:center;padding:64px 0 28px;position:relative}
-.hero:before{content:"";position:absolute;inset:-40px 0 auto;height:380px;background:radial-gradient(ellipse at 50% 0,var(--glow),transparent 65%);pointer-events:none;animation:pulse 6s ease-in-out infinite}
+.hero:before{content:"";position:absolute;inset:-40px 0 auto;height:380px;background:linear-gradient(var(--s2),transparent);opacity:.7;pointer-events:none;}
 @keyframes pulse{50%{opacity:.55}}
 .chip{display:inline-block;border:1px solid var(--ln);background:var(--s1);color:var(--mu);border-radius:99px;padding:5px 14px;font-size:13px;margin-bottom:18px}
 h1{font-size:clamp(34px,6vw,62px);line-height:1.15;font-weight:900;position:relative}
@@ -88,7 +88,7 @@ h2{font-size:clamp(26px,4vw,38px);font-weight:900;margin-bottom:8px}
 /* industries */
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
 .tabs button{padding:9px 16px;border-radius:99px;border:1px solid var(--ln);background:var(--s1);color:var(--tx);cursor:pointer;font-family:inherit;font-weight:700;transition:.2s}
-.tabs button.a{background:var(--lime);color:#0A0D2E;border-color:var(--lime)}
+.tabs button.a{background:var(--lime);color:var(--on);border-color:var(--lime)}
 .ind{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .mods{display:flex;gap:8px;flex-wrap:wrap}
 .mods span{padding:8px 13px;border-radius:12px;background:var(--s2);font-size:14px;animation:pop .4s both}
@@ -105,13 +105,14 @@ h2{font-size:clamp(26px,4vw,38px);font-weight:900;margin-bottom:8px}
 .try{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center}
 .try input[type=range]{width:100%;accent-color:var(--lime)}
 .res{font-size:44px;font-weight:900;color:var(--lime)}
+  .chips6{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:26px}.chips6 a{display:flex;align-items:center;gap:7px;border:1px solid var(--ln);background:var(--s1);border-radius:12px;padding:7px 13px;font-size:13px;font-weight:700;transition:.2s}.chips6 a:hover{transform:translateY(-2px);border-color:var(--c)}.chips6 i{width:9px;height:9px;border-radius:50%;background:var(--c)}
 footer{border-top:1px solid var(--ln);padding:30px 0;color:var(--mu);text-align:center;font-size:13px}
 .rev{opacity:0;transform:translateY(22px);transition:.7s}.rev.v{opacity:1;transform:none}
 @media(max-width:820px){nav .links{display:none}.bento{grid-template-columns:repeat(2,1fr)}.tpl{grid-template-columns:repeat(2,1fr)}.ind,.try,.g2{grid-template-columns:1fr}.kp{grid-template-columns:repeat(2,1fr)}.app{min-height:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}}
 </style></head><body>
 <nav><div class="wrap">
- <a class="logo" href="#"><img src="../icon-180.png" alt="H">HELMO</a>
+ <a class="logo" href="#"><img src="../icon-180.png" alt="H">helmo</a>
  <div class="links"><a href="#tools" data-i="n1">المنتجات</a><a href="#ind" data-i="n2">الحلول</a><a href="#tpl" data-i="n3">القوالب</a><a href="#try" data-i="n4">جرّب</a></div>
  <div class="sp"></div>
  <button class="btn ib" id="lang" title="AR / EN">EN</button>
@@ -125,9 +126,10 @@ footer{border-top:1px solid var(--ln);padding:30px 0;color:var(--mu);text-align:
  <p><span data-i="sub">x</span> <span class="rot" id="rot">مطعمك</span></p>
  <div class="cta"><a class="btn p" href="../app/welcome" data-i="c1">أنشئ شركتك</a><a class="btn" href="#try" data-i="c2">جرّب قبل التسجيل</a></div>
 
+ <div class="chips6" id="chips6"></div>
  <div class="app" id="app">
   <aside class="rail" id="rail">
-   <div class="rh"><img src="../icon-180.png" alt=""><span class="rl" style="display:none">HELMO</span></div>
+   <div class="rh"><img src="../icon-180.png" alt=""><span class="rl" style="display:none">helmo</span></div>
    <button class="ri a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span data-i="m1">الرئيسية</span></button>
    <button class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5M17 11a3 3 0 100-6"/></svg><span data-i="m2">الفريق</span></button>
    <button class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i="m3">الحضور</span></button>
@@ -162,7 +164,7 @@ footer{border-top:1px solid var(--ln);padding:30px 0;color:var(--mu);text-align:
  <label data-i="y2" style="display:block;margin-top:14px">دقائق المتابعة اليدوية يومياً لكل موظف</label><input type="range" id="min" min="1" max="20" value="5"><div id="minv" style="color:var(--mu)"></div></div>
  <div style="text-align:center"><div class="res" id="res"></div><div style="color:var(--mu)" data-i="y3">ساعة توفرها شهرياً (تقدير)</div><a class="btn p" style="display:inline-block;margin-top:14px" href="../app/welcome" data-i="c1">أنشئ شركتك</a></div></div></section>
 
-<footer>© HELMO — <span data-i="fn">تصميم أولي للمعاينة، لم يُستبدل به أي شيء في المنصة الحالية.</span></footer>
+<footer>© helmo — <span data-i="fn">تصميم أولي للمعاينة، لم يُستبدل به أي شيء في المنصة الحالية.</span></footer>
 
 <script>
 const D={ar:{n1:'المنتجات',n2:'الحلول',n3:'القوالب',n4:'جرّب',start:'ابدأ الآن',chip:'✦ منصة واحدة لكل أعمالك',h1a:'كل أعمالك.',h1b:'مساحة واحدة.',c1:'أنشئ شركتك',c2:'جرّب قبل التسجيل',m1:'الرئيسية',m2:'الفريق',m3:'الحضور',m4:'التحليلات',m5:'طيّ / فتح',ws:'مساحة العمل',srch:'ابحث: موظف، فاتورة، مهمة…',gm:'صباح الخير 👋',t1:'12 مهمة جديدة',t2:'3 طلبات للمراجعة',act:'نشاط الشركة',wk:'أسبوع',mo:'شهر',prg:'تقدم المشاريع',demo:'معاينة تصميم — الأرقام تجريبية وليست بيانات شركتك',th2:'أدوات H',ts:'كل أداة بلونها وأيقونتها، وكلها داخل HELMO.',ih:'حلول حسب تخصص شركتك',is:'اختر نشاطك وشاهد الأقسام التي نجهزها لك.',rec:'الأقسام المقترحة',inc:'تُضاف إلى',tg:'معرض القوالب',tsb:'ابدأ بقالب جاهز واضبطه بالسحب والتعديل.',yh:'جرّب قبل التسجيل',ys:'حرّك الأعداد وشاهد كم يوفّر لك Helmo.',y1:'عدد الموظفين',y2:'دقائق المتابعة اليدوية يومياً لكل موظف',y3:'ساعة توفرها شهرياً (تقدير)',fn:'تصميم أولي للمعاينة، لم يُستبدل به أي شيء في المنصة الحالية.',sub:'أدر شركتك، اربط فريقك، وصمّم مساحة عملك الخاصة. تناسب',emp:'موظف',mn:'دقيقة',kp:['الموظفون','الحضور','المشاريع','الموافقات'],kh:['+12 هذا الشهر','+3%','5 قاربت الاكتمال','تحتاج مراجعة']},
@@ -180,12 +182,13 @@ const DAYS={w:[55,70,45,88,74,100,82],m:[40,62,58,75,90,68,80,95,70,60,85,92]};
 function bars(r){const a=DAYS[r];$('#bars').innerHTML=a.map(v=>`<div data-v="${v*12}" style="height:0"></div>`).join('');requestAnimationFrame(()=>setTimeout(()=>$$('#bars div').forEach((e,i)=>e.style.height=a[i]+'%'),60))}
 function prj(){const n=L=='ar'?['مشروع أ','مشروع ب','مشروع ج']:['Project A','Project B','Project C'],v=[84,62,41];$('#prj').innerHTML=n.map((x,i)=>`<div class="pr">${x} <b style="float:inline-end">${v[i]}%</b><div><i data-w="${v[i]}"></i></div></div>`).join('');setTimeout(()=>$$('#prj i').forEach(e=>e.style.width=e.dataset.w+'%'),80)}
 function ic(p){return `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg>`}
+function chips(){$('#chips6').innerHTML=TOOLS.map(t=>`<a href="#tools" style="--c:${t[3]}"><i></i>${t[0]} .h</a>`).join('')}
 function bento(){$('#bento').innerHTML=TOOLS.map((t,i)=>`<div class="b ${t[5]}" style="--c:${t[3]}"><div class="ic">${ic(t[4])}</div><b>${t[0]} <u>.h</u></b><p>${L=='ar'?t[1]:t[2]}</p><span class="big">h.</span></div>`).join('')}
 function inds(sel){const k=Object.keys(IND[L]);sel=sel??0;$('#itabs').innerHTML=k.map((x,i)=>`<button class="${i==sel?'a':''}" data-k="${i}">${x}</button>`).join('');$('#mods').innerHTML=IND[L][k[sel]].map((m,i)=>`<span style="animation-delay:${i*70}ms">${m}</span>`).join('');
  $$('#itabs button').forEach(b=>b.onclick=()=>inds(+b.dataset.k));rotWords=Object.keys(IND[L])}
 function tpls(){$('#tpls').innerHTML=TPL.map(t=>`<div class="t" style="--c:${t[2]}"><div class="th">${t[3].map(h=>`<i style="height:${h}%"></i>`).join('')}</div><div><b>${L=='ar'?t[0]:t[1]}</b><small>${L=='ar'?'قالب جاهز':'Ready template'}</small></div></div>`).join('')}
 function calc(){const e=+$('#emp').value,m=+$('#min').value,d=D[L];$('#empv').textContent=e+' '+d.emp;$('#minv').textContent=m+' '+d.mn;$('#res').textContent=Math.round(e*m*22/60).toLocaleString()}
-function apply(){const d=D[L];document.documentElement.lang=L;document.documentElement.dir=L=='ar'?'rtl':'ltr';$$('[data-i]').forEach(e=>{if(d[e.dataset.i]&&typeof d[e.dataset.i]=='string')e.textContent=d[e.dataset.i]});$('#lang').textContent=L=='ar'?'EN':'ع';kpis();prj();bento();inds();tpls();calc();rotate(true)}
+function apply(){const d=D[L];document.documentElement.lang=L;document.documentElement.dir=L=='ar'?'rtl':'ltr';$$('[data-i]').forEach(e=>{if(d[e.dataset.i]&&typeof d[e.dataset.i]=='string')e.textContent=d[e.dataset.i]});$('#lang').textContent=L=='ar'?'EN':'ع';kpis();prj();chips();bento();inds();tpls();calc();rotate(true)}
 let rotWords=[],ri=0;function rotate(now){const e=$('#rot');if(now){e.textContent=rotWords[0];return}e.classList.add('o');setTimeout(()=>{ri=(ri+1)%rotWords.length;e.textContent=rotWords[ri];e.classList.remove('o')},350)}
 if(!reduce)setInterval(()=>rotate(false),2600);
 $('#lang').onclick=()=>{L=L=='ar'?'en':'ar';apply()};
